@@ -1,0 +1,14 @@
+[Unit]
+Description=ASA Server Config Panel (ARK Survival Ascended)
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/asa_panel/panel.py
+WorkingDirectory=/opt/asa_panel
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

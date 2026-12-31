@@ -1,0 +1,5613 @@
+{
+ "groups": [
+  "通用",
+  "倍率",
+  "玩家",
+  "生物",
+  "繁殖",
+  "建筑",
+  "物品与掉落",
+  "PvP 与 PvE",
+  "部落",
+  "世界",
+  "印痕与点数",
+  "服务器"
+ ],
+ "group_counts": {
+  "通用": 39,
+  "倍率": 16,
+  "玩家": 14,
+  "生物": 50,
+  "繁殖": 16,
+  "建筑": 50,
+  "物品与掉落": 25,
+  "PvP 与 PvE": 24,
+  "部落": 11,
+  "世界": 24,
+  "印痕与点数": 3,
+  "服务器": 28
+ },
+ "settings": [
+  {
+   "id": "maxtributecharacters",
+   "keys": [
+    "MaxTributeCharacters"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "上传幸存者栏位",
+   "label_en": "Uploaded survivor slots",
+   "desc_zh": "可上传角色数量上限。",
+   "type": "num",
+   "default": 10,
+   "advanced": true,
+   "desc": "Slots for uploaded survivors. Lower values revert to default; raising it may corrupt cluster data.",
+   "orig_type": "int",
+   "min": 10,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "id": "tributecharacterexpirationseconds",
+   "keys": [
+    "TributeCharacterExpirationSeconds"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "上传幸存者过期时间(秒)",
+   "label_en": "Uploaded survivor expiry",
+   "desc_zh": "上传角色保留秒数；≤0 表示永不过期。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Seconds before uploaded survivors expire. 0 or less = never. Keep it the same on all cluster servers and under one year.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 31536000,
+   "step": 3600
+  },
+  {
+   "id": "maxtributeitems",
+   "keys": [
+    "MaxTributeItems"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "上传物品栏位",
+   "label_en": "Uploaded item slots",
+   "desc_zh": "可上传物品数量上限，过高可能损坏集群数据。",
+   "type": "num",
+   "default": 50,
+   "advanced": true,
+   "desc": "Slots for uploaded items. Lower values revert to default; very high values risk corrupting cluster data.",
+   "orig_type": "int",
+   "min": 50,
+   "max": 154,
+   "step": 1
+  },
+  {
+   "id": "tributeitemexpirationseconds",
+   "keys": [
+    "TributeItemExpirationSeconds"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "上传物品过期时间(秒)",
+   "label_en": "Uploaded item expiry",
+   "desc_zh": "上传物品保留秒数；≤0 用默认值。",
+   "type": "num",
+   "default": 86400,
+   "advanced": true,
+   "desc": "Seconds before uploaded items expire. 0 or less reverts to default. Keep it the same on all cluster servers and under one year.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 31536000,
+   "step": 3600
+  },
+  {
+   "id": "maxtributedinos",
+   "keys": [
+    "MaxTributeDinos"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "上传生物栏位",
+   "label_en": "Uploaded creature slots",
+   "desc_zh": "可上传生物数量上限，过高可能损坏集群数据。",
+   "type": "num",
+   "default": 20,
+   "advanced": true,
+   "desc": "Slots for uploaded creatures. Lower values revert to default; very high values risk corrupting cluster data.",
+   "orig_type": "int",
+   "min": 20,
+   "max": 273,
+   "step": 1
+  },
+  {
+   "id": "tributedinoexpirationseconds",
+   "keys": [
+    "TributeDinoExpirationSeconds"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "上传生物过期时间(秒)",
+   "label_en": "Uploaded creature expiry",
+   "desc_zh": "上传生物的保留秒数；≤0 用默认值，集群服要一致且小于一年。",
+   "type": "num",
+   "default": 86400,
+   "advanced": true,
+   "desc": "Seconds before uploaded creatures expire. 0 or less reverts to default. Keep it the same on all cluster servers and under one year.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 31536000,
+   "step": 3600
+  },
+  {
+   "id": "enablepvpgamma",
+   "keys": [
+    "EnablePvPGamma"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "允许 PvP 使用伽马命令",
+   "label_en": "Allow gamma command in PvP",
+   "desc_zh": "True 时 PvP 中可使用控制台 gamma 命令调整亮度。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, the \"gamma\" console command can be used in PvP.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "crossarkallowforeigndinodownloads",
+   "keys": [
+    "CrossARKAllowForeignDinoDownloads"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "允许下载非本地生物",
+   "label_en": "Allow non-native creature downloads",
+   "desc_zh": "True 时可在畸变（Aberration）下载非本图原生的生物。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, creatures not native to Aberration can be downloaded there.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "disableweatherfog",
+   "keys": [
+    "DisableWeatherFog"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "关闭雾气天气",
+   "label_en": "Disable fog",
+   "desc_zh": "True 时禁用天气雾。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, weather fog is disabled.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "servercrosshair",
+   "keys": [
+    "ServerCrosshair"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "准心",
+   "label_en": "Crosshair",
+   "desc_zh": "False 时所有人都不显示准心。",
+   "type": "bool",
+   "default": true,
+   "advanced": false,
+   "desc": "If false, the crosshair is disabled for everyone.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bshowcreativemode",
+   "keys": [
+    "bShowCreativeMode"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "通用",
+   "label": "创造模式按钮",
+   "label_en": "Creative mode button",
+   "desc_zh": "True 时暂停菜单出现创造模式开关按钮。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, adds a button to the pause menu to toggle creative mode.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "busesingleplayersettings",
+   "keys": [
+    "bUseSingleplayerSettings"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "通用",
+   "label": "单人模式平衡",
+   "label_en": "Single player balance",
+   "desc_zh": "True 时叠加单人模式的倍率（驯养/繁殖/作物更快），适合极小服务器。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, applies the single player balance (faster taming, breeding, crops, etc.) on top of your other settings. Meant for very small servers.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "allowhitmarkers",
+   "keys": [
+    "AllowHitMarkers"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "命中标记",
+   "label_en": "Hit markers",
+   "desc_zh": "False 时远程攻击不显示命中标记。",
+   "type": "bool",
+   "default": true,
+   "advanced": false,
+   "desc": "If false, disables hit markers for ranged attacks.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "serverhardcore",
+   "keys": [
+    "ServerHardcore"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "困难模式",
+   "label_en": "Hardcore mode",
+   "desc_zh": "True 时角色死亡后回到 1 级。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, characters revert to level 1 when they die.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "showmapplayerlocation",
+   "keys": [
+    "ShowMapPlayerLocation"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "地图显示自己位置",
+   "label_en": "Show own position on map",
+   "desc_zh": "False 时玩家在地图上看不到自己的精确位置。",
+   "type": "bool",
+   "default": true,
+   "advanced": false,
+   "desc": "If false, players cannot see their own precise position on the map.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "nighttimespeedscale",
+   "keys": [
+    "NightTimeSpeedScale"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "夜晚的时间速度",
+   "label_en": "Night-time speed",
+   "desc_zh": "夜晚时间流速，越小夜晚越长。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Speed of time during the night, relative to day. Lower values make nights longer.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.05
+  },
+  {
+   "id": "serverforcenohud",
+   "keys": [
+    "ServerForceNoHUD"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "强制隐藏 HUD",
+   "label_en": "Force no HUD",
+   "desc_zh": "True 时非本部落的生物/物品始终隐藏 HUD。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, the HUD is always hidden for creatures and items not owned by your tribe.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "photomoderangelimit",
+   "keys": [
+    "PhotoModeRangeLimit"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "通用",
+   "label": "拍照模式距离上限",
+   "label_en": "Photo mode range",
+   "desc_zh": "拍照相机与角色的最大距离（虚幻单位）。",
+   "type": "num",
+   "default": 3000,
+   "advanced": true,
+   "desc": "Maximum distance between the photo mode camera and the player, in Unreal units.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 100000,
+   "step": 100
+  },
+  {
+   "id": "preventdiseases",
+   "keys": [
+    "PreventDiseases"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "无疾病",
+   "label_en": "Disable diseases",
+   "desc_zh": "True 时禁用沼泽热等疾病。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, diseases such as Swamp Fever are disabled.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "daycyclespeedscale",
+   "keys": [
+    "DayCycleSpeedScale"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "昼夜循环速度",
+   "label_en": "Day cycle speed",
+   "desc_zh": "整个昼夜循环的速度；1 时现实 1 分钟≈游戏 28 分钟。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Speed of the whole day/night cycle. At 1, one real minute is about 28 game minutes; about 0.035 gives a 24-hour real-time day.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "maxdifficulty",
+   "keys": [
+    "MaxDifficulty"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "通用",
+   "label": "最高难度",
+   "label_en": "MaxDifficulty",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "",
+   "desc_zh": "Game.ini [ShooterGameMode] 键：True 时难度固定为 5.0（野生生物最高 150 级），忽略难度等级设置。",
+   "custom": true
+  },
+  {
+   "id": "showfloatingdamagetext",
+   "keys": [
+    "ShowFloatingDamageText"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "浮动伤害数字",
+   "label_en": "Floating damage numbers",
+   "desc_zh": "True 时显示 RPG 风格飘字伤害。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, shows RPG-style popup damage numbers.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "activemapmod",
+   "keys": [
+    "ActiveMapMod"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "激活的地图模组",
+   "label_en": "Active map mod",
+   "desc_zh": "当前激活的模组地图的 Mod ID。",
+   "type": "str",
+   "default": "",
+   "advanced": true,
+   "desc": "Mod ID of the active mod map.",
+   "orig_type": "string"
+  },
+  {
+   "id": "activemods",
+   "keys": [
+    "ActiveMods"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "激活的模组列表（INI）",
+   "label_en": "Active mods (INI)",
+   "desc_zh": "逗号分隔的 Mod ID（按加载顺序，最左优先级最高）；ASA 建议改用 -mods 启动参数。",
+   "type": "str",
+   "default": "",
+   "advanced": true,
+   "desc": "Comma-separated mod IDs in load order, left-most has the highest priority. In ASA prefer the -mods launch argument.",
+   "orig_type": "string"
+  },
+  {
+   "id": "minimumdinoreuploadinterval",
+   "keys": [
+    "MinimumDinoReuploadInterval"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "生物重复上传冷却(秒)",
+   "label_en": "Creature re-upload cooldown",
+   "desc_zh": "生物再次上传前的等待秒数（官服 43200=12 小时）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Seconds a creature must wait before it can be uploaded again (official uses 43200 = 12 hours).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 604800,
+   "step": 60
+  },
+  {
+   "id": "daytimespeedscale",
+   "keys": [
+    "DayTimeSpeedScale"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "白天时间速度",
+   "label_en": "Daytime speed",
+   "desc_zh": "白天时间流速，越小白天越长。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Speed of time during the day, relative to night. Lower values make days longer.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.05
+  },
+  {
+   "id": "preventuploadsurvivors",
+   "keys": [
+    "PreventUploadSurvivors"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "禁止上传幸存者",
+   "label_en": "Block survivor uploads",
+   "desc_zh": "True 时不能上传角色。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, survivors cannot be uploaded to ARK data.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "preventuploaditems",
+   "keys": [
+    "PreventUploadItems"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "禁止上传物品",
+   "label_en": "Block item uploads",
+   "desc_zh": "True 时不能上传物品。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, items cannot be uploaded to ARK data.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "preventuploaddinos",
+   "keys": [
+    "PreventUploadDinos"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "禁止上传生物",
+   "label_en": "Block creature uploads",
+   "desc_zh": "True 时不能上传生物到方舟数据。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, creatures cannot be uploaded to ARK data.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "preventdownloadsurvivors",
+   "keys": [
+    "PreventDownloadSurvivors"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "禁止下载幸存者",
+   "label_en": "Block survivor downloads",
+   "desc_zh": "True 时不能下载角色。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, survivors cannot be downloaded from ARK data.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "preventdownloaditems",
+   "keys": [
+    "PreventDownloadItems"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "禁止下载物品",
+   "label_en": "Block item downloads",
+   "desc_zh": "True 时不能下载物品。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, items cannot be downloaded from ARK data.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "preventdownloaddinos",
+   "keys": [
+    "PreventDownloadDinos"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "禁止下载生物",
+   "label_en": "Block creature downloads",
+   "desc_zh": "True 时不能从方舟数据下载生物。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, creatures cannot be downloaded from ARK data.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "notributedownloads",
+   "keys": [
+    "noTributeDownloads"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "禁止所有方舟数据下载",
+   "label_en": "Block all ARK data downloads",
+   "desc_zh": "True 时禁止从方尖碑/终端下载任何方舟数据。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, prevents all downloads from ARK data (obelisks, terminals).",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bdisablephotomode",
+   "keys": [
+    "bDisablePhotoMode"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "通用",
+   "label": "禁用拍照模式",
+   "label_en": "Disable photo mode",
+   "desc_zh": "True 时不能使用拍照模式。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, photo mode cannot be used.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "disablepvegamma",
+   "keys": [
+    "DisablePvEGamma"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "禁用调整伽马",
+   "label_en": "Block gamma command in PvE",
+   "desc_zh": "True 时 PvE 中不能使用 gamma 命令。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, the \"gamma\" console command cannot be used in PvE.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "allowthirdpersonplayer",
+   "keys": [
+    "AllowThirdPersonPlayer"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "第三人称视角",
+   "label_en": "Third-person view",
+   "desc_zh": "False 时玩家不能用第三人称视角。",
+   "type": "bool",
+   "default": true,
+   "advanced": false,
+   "desc": "If false, players cannot use the third-person camera.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "overrideofficialdifficulty",
+   "keys": [
+    "OverrideOfficialDifficulty"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "覆盖官方难度",
+   "label_en": "Override official difficulty",
+   "desc_zh": "覆盖基础难度：5.0=官服（野生最高 150 级），0=关闭。",
+   "type": "num",
+   "default": 0,
+   "advanced": false,
+   "desc": "Overrides the base difficulty. 5.0 matches official servers (wild creatures up to level 150). 0 disables the override.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 20,
+   "step": 0.5
+  },
+  {
+   "id": "difficultyoffset",
+   "keys": [
+    "DifficultyOffset"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "难度等级（如果不是最高）",
+   "label_en": "Difficulty offset",
+   "desc_zh": "设置难度等级，影响野生等级与战利品品质，通常配合官方难度覆盖使用。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Sets the difficulty level, which scales wild creature levels and loot quality. Usually used together with OverrideOfficialDifficulty.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  {
+   "id": "nonpermanentdiseases",
+   "keys": [
+    "NonPermanentDiseases"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "通用",
+   "label": "非永久疾病",
+   "label_en": "Non-permanent diseases",
+   "desc_zh": "True 时玩家重生后移除永久疾病。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, permanent diseases are removed when the player respawns.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "useoptimizedharvestinghealth",
+   "keys": [
+    "UseOptimizedHarvestingHealth"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "倍率",
+   "label": "优化采集血量计算",
+   "label_en": "Optimized harvesting",
+   "desc_zh": "True 时对高采集倍率做优化（稀有物品会少一些）。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, enables a harvesting optimisation for high HarvestAmountMultiplier values (with fewer rare items).",
+   "orig_type": "bool"
+  },
+  {
+   "id": "killxpmultiplier",
+   "keys": [
+    "KillXPMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "倍率",
+   "label": "击杀经验倍率",
+   "label_en": "Kill XP",
+   "desc_zh": "击杀获得的经验倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales XP earned from kills.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "craftxpmultiplier",
+   "keys": [
+    "CraftXPMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "倍率",
+   "label": "制作经验倍率",
+   "label_en": "Craft XP",
+   "desc_zh": "制作物品获得的经验倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales XP earned from crafting.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "harvestamountmultiplier",
+   "keys": [
+    "HarvestAmountMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "倍率",
+   "label": "收集收成系数",
+   "label_en": "Harvest amount",
+   "desc_zh": "每次采集获得的资源量倍率（树/石/灌木/尸体等）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the resources gained per hit when harvesting trees, rocks, bushes, corpses, etc.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "specialxpmultiplier",
+   "keys": [
+    "SpecialXPMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "倍率",
+   "label": "特殊事件经验倍率",
+   "label_en": "Special XP",
+   "desc_zh": "特殊事件获得的经验倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales XP earned from special events.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "playerharvestingdamagemultiplier",
+   "keys": [
+    "PlayerHarvestingDamageMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "倍率",
+   "label": "玩家采集伤害",
+   "label_en": "Player harvesting damage",
+   "desc_zh": "玩家对可采集物的伤害倍率，越高采得越快。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the damage players deal to harvestable nodes. Higher = faster gathering.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "dinoharvestingdamagemultiplier",
+   "keys": [
+    "DinoHarvestingDamageMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "倍率",
+   "label": "生物采集伤害",
+   "label_en": "Creature harvesting damage",
+   "desc_zh": "已驯服生物对可采集物的伤害倍率，越高采得越快。",
+   "type": "num",
+   "default": 3.2,
+   "advanced": false,
+   "desc": "Scales the damage tames deal to harvestable nodes. Higher = faster gathering.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 50,
+   "step": 0.1
+  },
+  {
+   "id": "resourcenoreplenishradiusstructures",
+   "keys": [
+    "ResourceNoReplenishRadiusStructures"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "倍率",
+   "label": "禁止资源刷新半径（建筑）",
+   "label_en": "Resource regrow radius around structures",
+   "desc_zh": "建筑周围资源不刷新的范围倍率，>1 更大，<1 更小。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Scales the area around structures where resources do not regrow. Above 1 = larger area, below 1 = smaller.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "resourcenoreplenishradiusplayers",
+   "keys": [
+    "ResourceNoReplenishRadiusPlayers"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "倍率",
+   "label": "禁止资源刷新半径（玩家）",
+   "label_en": "Resource regrow radius around players",
+   "desc_zh": "玩家周围资源不刷新的范围倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Scales the area around players where resources do not regrow. Above 1 = larger area, below 1 = smaller.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "xpmultiplier",
+   "keys": [
+    "XPMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "倍率",
+   "label": "经验值系数",
+   "label_en": "XP multiplier",
+   "desc_zh": "玩家/部落/驯养生物的全局经验倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales XP from all sources for players, tribes and tames.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "resourcesrespawnperiodmultiplier",
+   "keys": [
+    "ResourcesRespawnPeriodMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "倍率",
+   "label": "资源重生间隔",
+   "label_en": "Resource respawn period",
+   "desc_zh": "资源点重生时间倍率（反比：越小越快）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the respawn time of resource nodes. Inverse: lower = faster respawn.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.05
+  },
+  {
+   "id": "genericxpmultiplier",
+   "keys": [
+    "GenericXPMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "倍率",
+   "label": "通用经验倍率",
+   "label_en": "Generic XP",
+   "desc_zh": "随时间自动获得经验的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the XP gained automatically over time.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "harvestxpmultiplier",
+   "keys": [
+    "HarvestXPMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "倍率",
+   "label": "采集经验倍率",
+   "label_en": "Harvest XP",
+   "desc_zh": "采集获得的经验倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales XP earned from harvesting.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "harvesthealthmultiplier",
+   "keys": [
+    "HarvestHealthMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "倍率",
+   "label": "采集耐久",
+   "label_en": "Harvest node health",
+   "desc_zh": "资源点的“血量”倍率：越高每点可敲更多次、总产量更大。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the \"health\" of harvestable nodes. Higher values mean more hits per node and a bigger total yield.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "clampresourceharvestdamage",
+   "keys": [
+    "ClampResourceHarvestDamage"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "倍率",
+   "label": "限制采集伤害溢出",
+   "label_en": "Clamp resource harvest damage",
+   "desc_zh": "True 时对资源点的伤害受剩余血量限制（强力工具/生物会降低收益）。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, damage a tame deals to a resource is limited by the remaining resource health. Can noticeably reduce yields with strong tools or creatures.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "tamingspeedmultiplier",
+   "keys": [
+    "TamingSpeedMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "倍率",
+   "label": "驯养速度系数",
+   "label_en": "Taming speed",
+   "desc_zh": "驯养速度倍率，越高越快。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast creatures tame. Higher = faster.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "ballowspeedleveling",
+   "keys": [
+    "bAllowSpeedLeveling"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "玩家",
+   "label": "允许加移速点数",
+   "label_en": "Allow movement speed leveling",
+   "desc_zh": "True 时玩家与地面生物可加移动速度点数。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, players and non-flying creatures can level Movement Speed.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "busecorpselocator",
+   "keys": [
+    "bUseCorpseLocator"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "玩家",
+   "label": "尸体定位光柱",
+   "label_en": "Corpse locator beam",
+   "desc_zh": "False 时不显示尸体位置的绿色光柱。",
+   "type": "bool",
+   "default": true,
+   "advanced": false,
+   "desc": "If false, players do not see the green beam marking their dead body.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "maxfallspeedmultiplier",
+   "keys": [
+    "MaxFallSpeedMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "玩家",
+   "label": "摔落伤害阈值",
+   "label_en": "Fall damage threshold",
+   "desc_zh": "玩家开始受摔落伤害的下落速度倍率；越高越耐摔，0.1 时普通跳跃致命。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the fall speed at which players start taking fall damage. Higher = can fall further safely; 0.1 makes a normal jump lethal.",
+   "orig_type": "float",
+   "min": 0.1,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "implantsuicidecd",
+   "keys": [
+    "ImplantSuicideCD"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "玩家",
+   "label": "植入体重生冷却(秒)",
+   "label_en": "Implant respawn cooldown",
+   "desc_zh": "植入体“重生”选项的使用间隔秒数。",
+   "type": "num",
+   "default": 28800,
+   "advanced": false,
+   "desc": "Seconds between uses of the implant \"Respawn\" option.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 86400,
+   "step": 60
+  },
+  {
+   "id": "oxygenswimspeedstatmultiplier",
+   "keys": [
+    "OxygenSwimSpeedStatMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "玩家",
+   "label": "氧气游泳速度加成",
+   "label_en": "Oxygen swim speed bonus",
+   "desc_zh": "每点氧气等级提供的游泳速度加成倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how much swim speed each level in Oxygen gives.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "playerdamagemultiplier",
+   "keys": [
+    "PlayerDamageMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "玩家",
+   "label": "玩家伤害",
+   "label_en": "Player damage",
+   "desc_zh": "玩家造成伤害的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the damage players deal.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "playerresistancemultiplier",
+   "keys": [
+    "PlayerResistanceMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "玩家",
+   "label": "玩家抗性",
+   "label_en": "Player resistance",
+   "desc_zh": "玩家受到伤害的倍率（反比：越低越耐打，0.5=半伤，2=双倍伤害）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the damage players receive. Inverse: lower = tougher (0.5 = half damage taken, 2 = double).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "playercharacterwaterdrainmultiplier",
+   "keys": [
+    "PlayerCharacterWaterDrainMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "玩家",
+   "label": "玩家水分消耗",
+   "label_en": "Player water drain",
+   "desc_zh": "玩家口渴速度倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast players get thirsty.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "playercharacterhealthrecoverymultiplier",
+   "keys": [
+    "PlayerCharacterHealthRecoveryMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "玩家",
+   "label": "玩家生命恢复",
+   "label_en": "Player health recovery",
+   "desc_zh": "玩家回血速度倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast players heal.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "playercharacterstaminadrainmultiplier",
+   "keys": [
+    "PlayerCharacterStaminaDrainMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "玩家",
+   "label": "玩家耐力消耗",
+   "label_en": "Player stamina drain",
+   "desc_zh": "玩家耐力消耗速度倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast players use stamina.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "playercharacterfooddrainmultiplier",
+   "keys": [
+    "PlayerCharacterFoodDrainMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "玩家",
+   "label": "玩家食物消耗",
+   "label_en": "Player food drain",
+   "desc_zh": "玩家饥饿速度倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast players get hungry.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "spectatorpassword",
+   "keys": [
+    "SpectatorPassword"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "玩家",
+   "label": "观战密码",
+   "label_en": "Spectator password",
+   "desc_zh": "非管理员用 requestspectator <密码> 观战的密码（不要加引号）。",
+   "type": "str",
+   "default": "",
+   "advanced": true,
+   "desc": "Lets non-admins spectate with \"requestspectator <password>\" and \"stopspectating\". No quotes.",
+   "orig_type": "password"
+  },
+  {
+   "id": "preventspawnanimations",
+   "keys": [
+    "PreventSpawnAnimations"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "玩家",
+   "label": "跳过苏醒动画",
+   "label_en": "Skip wake-up animation",
+   "desc_zh": "True 时出生不播醒来的动画。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, players spawn without the wake-up animation.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "allowflyingstaminarecovery",
+   "keys": [
+    "AllowFlyingStaminaRecovery"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "玩家",
+   "label": "骑飞行宠恢复耐力",
+   "label_en": "Stamina recovery on flyers",
+   "desc_zh": "True 时站在飞行生物上可以恢复耐力。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, players recover stamina while standing on a flyer.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "armadoggodeathcooldown",
+   "keys": [
+    "ArmadoggoDeathCooldown"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "Armadoggo 复活冷却(秒)",
+   "label_en": "Armadoggo revive cooldown",
+   "desc_zh": "犰狳狗（Armadoggo）致命伤后复活所需秒数，必须>0。",
+   "type": "num",
+   "default": 3600,
+   "advanced": true,
+   "desc": "Seconds before an Armadoggo comes back after fatal damage. Must be greater than 0.",
+   "orig_type": "float",
+   "min": 1,
+   "max": 86400,
+   "step": 60
+  },
+  {
+   "id": "maxcosmoweaponammo",
+   "keys": [
+    "MaxCosmoWeaponAmmo"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "Cosmo 蛛网弹药上限",
+   "label_en": "Cosmo webslinger max ammo",
+   "desc_zh": "Cosmo 蛛网发射器的固定弹药上限，-1=随等级变化。",
+   "type": "num",
+   "default": -1,
+   "advanced": true,
+   "desc": "Fixed maximum webslinger ammo for the Cosmo. -1 = scale with the Cosmo's level.",
+   "orig_type": "float",
+   "min": -1,
+   "max": 1000,
+   "step": 1
+  },
+  {
+   "id": "cosmoweaponammoreloadamount",
+   "keys": [
+    "CosmoWeaponAmmoReloadAmount"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "Cosmo 蛛网每次装填量",
+   "label_en": "Cosmo webslinger reload amount",
+   "desc_zh": "Cosmo 每次装填恢复的蛛网弹药量。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "How much webslinger ammo the Cosmo regains each reload tick.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "id": "enablecryosicknesspve",
+   "keys": [
+    "EnableCryoSicknessPVE"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "PvE 低温症",
+   "label_en": "Cryosickness in PvE",
+   "desc_zh": "True 时 PvE 放出生物也会触发低温舱冷却。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, enables the cryopod cooldown when deploying creatures in PvE.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "youngicefoxdeathcooldown",
+   "keys": [
+    "YoungIceFoxDeathCooldown"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "Veilwyn 复活冷却(秒)",
+   "label_en": "Veilwyn revive cooldown",
+   "desc_zh": "Veilwyn 致命伤后复活所需秒数，必须>0。",
+   "type": "num",
+   "default": 3600,
+   "advanced": true,
+   "desc": "Seconds before a Veilwyn comes back after fatal damage. Must be greater than 0.",
+   "orig_type": "float",
+   "min": 1,
+   "max": 86400,
+   "step": 60
+  },
+  {
+   "id": "disablecryopodfridgerequirement",
+   "keys": [
+    "DisableCryopodFridgeRequirement"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "不需要低温冰箱",
+   "label_en": "Cryopods without fridge",
+   "desc_zh": "True 时低温舱无需靠近通电的低温冰箱即可使用。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, cryopods work without being near a powered Cryofridge.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "cryohospitalmatingcooldownreduction",
+   "keys": [
+    "CryoHospitalMatingCooldownReduction"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "低温医院交配冷却缩减",
+   "label_en": "Cryo hospital mating cooldown reduction",
+   "desc_zh": "低温医院加快生物交配冷却的强度。",
+   "type": "num",
+   "default": 2,
+   "advanced": true,
+   "desc": "How strongly the cryo hospital speeds up a stored creature's mating cooldown.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "cryohospitalhourstoregenhp",
+   "keys": [
+    "CryoHospitalHoursToRegenHP"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "低温医院生命恢复时间(小时)",
+   "label_en": "Cryo hospital health regen time",
+   "desc_zh": "生物在低温医院恢复生命所需的游戏小时数。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Hours a creature needs in the cryo hospital to regenerate its health.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 168,
+   "step": 0.5
+  },
+  {
+   "id": "cryohospitalhourstodraintorpor",
+   "keys": [
+    "CryoHospitalHoursToDrainTorpor"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "低温医院眩晕清除时间(小时)",
+   "label_en": "Cryo hospital torpor drain time",
+   "desc_zh": "生物在低温医院清空眩晕所需的游戏小时数。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Hours a creature needs in the cryo hospital to drain its torpor.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 168,
+   "step": 0.5
+  },
+  {
+   "id": "cryohospitalhourstoregenfood",
+   "keys": [
+    "CryoHospitalHoursToRegenFood"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "低温医院食物恢复时间(小时)",
+   "label_en": "Cryo hospital food regen time",
+   "desc_zh": "生物在低温医院恢复食物所需的游戏小时数。",
+   "type": "num",
+   "default": 24,
+   "advanced": true,
+   "desc": "Hours a creature needs in the cryo hospital to regenerate its food.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 168,
+   "step": 0.5
+  },
+  {
+   "id": "enablecryopodnerf",
+   "keys": [
+    "EnableCryopodNerf"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "低温舱削弱",
+   "label_en": "Cryopod nerf",
+   "desc_zh": "True 时放出的生物暂时获得减益（需同时设 CryopodNerf 相关项，否则为 0）。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, deployed creatures get a temporary debuff. Set CryopodNerfDuration, CryopodNerfDamageMult and CryopodNerfIncomingDamageMultPercent as well, or they default to 0.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "cryopodnerfdamagemult",
+   "keys": [
+    "CryopodNerfDamageMult"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "低温舱削弱后的伤害倍率",
+   "label_en": "Cryopod nerf damage dealt",
+   "desc_zh": "削弱期间放出生物的伤害倍率，0.01=只剩 1% 伤害（官服 0.1）。",
+   "type": "num",
+   "default": 0.01,
+   "advanced": true,
+   "desc": "Damage multiplier for a deployed creature during the nerf. 0.01 removes 99% of its damage (official uses 0.1).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "cryopodnerfduration",
+   "keys": [
+    "CryopodNerfDuration"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "低温舱削弱持续时间(秒)",
+   "label_en": "Cryopod nerf duration",
+   "desc_zh": "放出生物后低温症减益持续秒数（官服 10）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Seconds the cryosickness debuff lasts after deploying a creature (official uses 10).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 600,
+   "step": 1
+  },
+  {
+   "id": "cryopodnerfincomingdamagemultpercent",
+   "keys": [
+    "CryopodNerfIncomingDamageMultPercent"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "低温舱削弱额外受伤比例",
+   "label_en": "Cryopod nerf extra damage taken",
+   "desc_zh": "削弱期间多受的伤害比例（0.25=多 25%，官服 0.25）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Extra damage taken by a deployed creature during the nerf, as a fraction (0.25 = 25% more; official uses 0.25).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 5,
+   "step": 0.05
+  },
+  {
+   "id": "allowraiddinofeeding",
+   "keys": [
+    "AllowRaidDinoFeeding"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "允许喂养泰坦龙",
+   "label_en": "Allow Titanosaur feeding",
+   "desc_zh": "True 时泰坦龙可喂食从而永久驯服。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, Titanosaurs can be fed and so tamed permanently.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "ballowunclaimdinos",
+   "keys": [
+    "bAllowUnclaimDinos"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "允许放弃驯养",
+   "label_en": "Allow unclaiming tames",
+   "desc_zh": "False 时不能放弃已驯服的生物。",
+   "type": "bool",
+   "default": true,
+   "advanced": true,
+   "desc": "If false, players cannot unclaim tames.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "ballowflyerspeedleveling",
+   "keys": [
+    "bAllowFlyerSpeedLeveling"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "允许飞行生物加移速",
+   "label_en": "Allow flyer speed leveling",
+   "desc_zh": "True 时飞行生物可加移动速度（ASA 还需 bAllowSpeedLeveling 也为开）。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, flyers can level Movement Speed. In ASA this also needs bAllowSpeedLeveling.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "busedinolevelupanimations",
+   "keys": [
+    "bUseDinoLevelUpAnimations"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "升级动画",
+   "label_en": "Level-up animations",
+   "desc_zh": "False 时驯养生物不播放升级动画。",
+   "type": "bool",
+   "default": true,
+   "advanced": false,
+   "desc": "If false, tames do not play their level-up animation.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "tameddinodamagemultiplier",
+   "keys": [
+    "TamedDinoDamageMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "已驯服生物伤害",
+   "label_en": "Tamed creature damage",
+   "desc_zh": "已驯服生物造成伤害的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the damage tamed creatures deal.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "tameddinoresistancemultiplier",
+   "keys": [
+    "TamedDinoResistanceMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "已驯服生物抗性",
+   "label_en": "Tamed creature resistance",
+   "desc_zh": "已驯服生物受到伤害的倍率（反比：越低越耐打）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the damage tamed creatures receive. Inverse: lower = tougher (0.5 = half damage taken).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "tameddinotorpordrainmultiplier",
+   "keys": [
+    "TamedDinoTorporDrainMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "已驯服生物眩晕减少",
+   "label_en": "Tamed creature torpor drain",
+   "desc_zh": "已驯服生物眩晕下降速度倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast tamed creatures lose torpor.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "tameddinocharacterfooddrainmultiplier",
+   "keys": [
+    "TamedDinoCharacterFoodDrainMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "已驯服生物食物消耗",
+   "label_en": "Tamed creature food drain",
+   "desc_zh": "已驯服生物消耗食物的速度倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast tamed creatures consume food.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "personaltameddinossaddlestructurecost",
+   "keys": [
+    "PersonalTamedDinosSaddleStructureCost"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "平台鞍生物占位",
+   "label_en": "Platform saddle tame cost",
+   "desc_zh": "带建筑的平台鞍占用多少部落驯养栏位。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "How many tribe tame slots a platform saddle with structures uses.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "id": "destroytamesoverthesofttamelimit",
+   "keys": [
+    "DestroyTamesOverTheSoftTameLimit"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "强制软驯养上限",
+   "label_en": "Enforce soft tame limit",
+   "desc_zh": "True 时超出 MaxTamedDinos_SoftTameLimit 的生物标记“待冷冻”，未及时装冷冻舱会被清除。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, tames above MaxTamedDinos_SoftTameLimit are marked \"For Cryo\" and destroyed if not cryopodded in time. Logged in the tribe log.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "serverautoforcerespawnwilddinosinterval",
+   "keys": [
+    "ServerAutoForceRespawnWildDinosInterval"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "强制野生刷新间隔(秒)",
+   "label_en": "Force wild respawn interval",
+   "desc_zh": "每隔多少秒在服务器重启时强制刷新全部野生生物，0=禁用。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Seconds after which all wild creatures are force-respawned at server restart. 0 = disabled.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 2592000,
+   "step": 3600
+  },
+  {
+   "id": "pvedinodecayperiodmultiplier",
+   "keys": [
+    "PvEDinoDecayPeriodMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "恐龙自动损毁倒计时系数",
+   "label_en": "PvE tame decay period",
+   "desc_zh": "PvE 驯养生物腐化时间倍率（需禁用恐龙自动清除为关）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the PvE tame decay time. Requires DisableDinoDecayPvE to be false.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "raiddinocharacterfooddrainmultiplier",
+   "keys": [
+    "RaidDinoCharacterFoodDrainMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "攻城生物食物消耗",
+   "label_en": "Raid creature food drain",
+   "desc_zh": "泰坦龙等 “Raid” 类生物的食物消耗倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Scales food drain for \"raid\" creatures such as the Titanosaur.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "disablecryopodenemycheck",
+   "keys": [
+    "DisableCryopodEnemyCheck"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "敌人附近可用低温舱",
+   "label_en": "Cryopods near enemies",
+   "desc_zh": "True 时附近有敌人也能用低温舱。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, cryopods can be used while enemies are nearby.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "maxtameddinos",
+   "keys": [
+    "MaxTamedDinos"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "服务器驯养上限",
+   "label_en": "Server tame limit",
+   "desc_zh": "全服驯养生物最大数量。",
+   "type": "num",
+   "default": 5000,
+   "advanced": false,
+   "desc": "Maximum number of tamed creatures on the whole server. Coded as a float but use a whole number.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 20000,
+   "step": 100
+  },
+  {
+   "id": "forcegachaunhappyincaves",
+   "keys": [
+    "ForceGachaUnhappyInCaves"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "洞穴内 Gacha 不快乐",
+   "label_en": "Gachas unhappy in caves",
+   "desc_zh": "True 时 Gacha 在洞穴里会不开心。",
+   "type": "bool",
+   "default": true,
+   "advanced": true,
+   "desc": "If true, Gachas become unhappy inside caves.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "destroytamesoverlevelclamp",
+   "keys": [
+    "DestroyTamesOverLevelClamp"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "清除超等级生物",
+   "label_en": "Destroy tames over level",
+   "desc_zh": "服务器启动时删除高于该等级的驯养生物，0=禁用（官服 450）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Tames above this level are deleted on server start. 0 = disabled (official uses 450).",
+   "orig_type": "int",
+   "min": 0,
+   "max": 10000,
+   "step": 1
+  },
+  {
+   "id": "dinocharacterhealthrecoverymultiplier",
+   "keys": [
+    "DinoCharacterHealthRecoveryMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "生物生命恢复",
+   "label_en": "Creature health recovery",
+   "desc_zh": "生物回血速度倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast creatures heal.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "dinocharacterstaminadrainmultiplier",
+   "keys": [
+    "DinoCharacterStaminaDrainMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "生物耐力消耗",
+   "label_en": "Creature stamina drain",
+   "desc_zh": "生物耐力消耗速度倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast creatures use stamina.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "dinocharacterfooddrainmultiplier",
+   "keys": [
+    "DinoCharacterFoodDrainMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "生物食物消耗",
+   "label_en": "Creature food drain",
+   "desc_zh": "所有生物饥饿速度倍率，也影响驯养时间。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast all creatures get hungry. Also affects taming times.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "bdisabledinotaming",
+   "keys": [
+    "bDisableDinoTaming"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "禁止驯养",
+   "label_en": "Disable taming",
+   "desc_zh": "True 时玩家不能驯服野生生物。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, players cannot tame wild creatures.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bdisabledinoriding",
+   "keys": [
+    "bDisableDinoRiding"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "禁止骑乘",
+   "label_en": "Disable riding",
+   "desc_zh": "True 时玩家不能骑生物。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, players cannot ride tames.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "disabledinodecaypve",
+   "keys": [
+    "DisableDinoDecayPvE"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "禁用恐龙自动清除",
+   "label_en": "Disable tame decay in PvE",
+   "desc_zh": "True 时 PvE 中驯养生物不会腐化（变为可认领）。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, tames do not decay (become claimable) in PvE.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "disableburrowdecaytimers",
+   "keys": [
+    "DisableBurrowDecayTimers"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "禁用洞穴腐烂",
+   "label_en": "Disable burrow decay",
+   "desc_zh": "True 时 Burrowbuck 洞穴永不腐烂。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, Burrowbuck burrows never decay.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "autodestroydecayeddinos",
+   "keys": [
+    "AutoDestroyDecayedDinos"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "自动清除到期驯养",
+   "label_en": "Destroy decayed tames",
+   "desc_zh": "True 时到期可认领的生物在加载时直接清除。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, claimable decayed tames are destroyed on load instead of staying claimable.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "passivetameintervalmultiplier",
+   "keys": [
+    "PassiveTameIntervalMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "被动驯养喂食间隔",
+   "label_en": "Passive tame request interval",
+   "desc_zh": "被动驯养生物索要食物的频率倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Scales how often passive-tame creatures ask for food.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "maxtameddinos_softtamelimit_countdownfordeletionduration",
+   "keys": [
+    "MaxTamedDinos_SoftTameLimit_CountdownForDeletionDuration"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "软上限倒计时(秒)",
+   "label_en": "Soft tame limit countdown",
+   "desc_zh": "标记“待冷冻”的生物被清除前的秒数（默认 7 天）。",
+   "type": "num",
+   "default": 604800,
+   "advanced": true,
+   "desc": "Seconds a tame marked \"For Cryo\" has before it is destroyed (default 7 days).",
+   "orig_type": "int",
+   "min": 0,
+   "max": 2592000,
+   "step": 3600
+  },
+  {
+   "id": "maxtameddinos_softtamelimit",
+   "keys": [
+    "MaxTamedDinos_SoftTameLimit"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "软驯养上限",
+   "label_en": "Soft tame limit",
+   "desc_zh": "全服软上限，配合“强制软驯养上限”使用。",
+   "type": "num",
+   "default": 5000,
+   "advanced": true,
+   "desc": "Server-wide soft tame limit used by DestroyTamesOverTheSoftTameLimit.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 20000,
+   "step": 100
+  },
+  {
+   "id": "maxpersonaltameddinos",
+   "keys": [
+    "MaxPersonalTamedDinos"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "部落驯养上限",
+   "label_en": "Tribe tame limit",
+   "desc_zh": "每个部落的驯养上限，0=不限（官服 PvE 500 / PvP 300）。",
+   "type": "num",
+   "default": 0,
+   "advanced": false,
+   "desc": "Maximum tames per tribe. 0 = no limit (official uses 500 PvE, 300 PvP).",
+   "orig_type": "int",
+   "min": 0,
+   "max": 5000,
+   "step": 10
+  },
+  {
+   "id": "dinodamagemultiplier",
+   "keys": [
+    "DinoDamageMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "野生生物伤害",
+   "label_en": "Wild creature damage",
+   "desc_zh": "野生生物造成伤害的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the damage wild creatures deal.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "dinoresistancemultiplier",
+   "keys": [
+    "DinoResistanceMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "野生生物抗性",
+   "label_en": "Wild creature resistance",
+   "desc_zh": "野生生物受到伤害的倍率（反比：越低越耐打）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the damage wild creatures receive. Inverse: lower = tougher (0.5 = half damage taken).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "dinocountmultiplier",
+   "keys": [
+    "DinoCountMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "野生生物数量",
+   "label_en": "Wild creature count",
+   "desc_zh": "野生生物刷新数量倍率，越高越吃性能。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Scales the number of wild creatures spawned. Higher values can hurt performance.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 5,
+   "step": 0.1
+  },
+  {
+   "id": "wilddinotorpordrainmultiplier",
+   "keys": [
+    "WildDinoTorporDrainMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "野生生物眩晕减少",
+   "label_en": "Wild creature torpor drain",
+   "desc_zh": "野生生物眩晕下降速度倍率（如击晕驯养时）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast wild creatures lose torpor (e.g. while being knocked out for taming).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "wilddinocharacterfooddrainmultiplier",
+   "keys": [
+    "WildDinoCharacterFoodDrainMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "野生生物食物消耗",
+   "label_en": "Wild creature food drain",
+   "desc_zh": "野生生物消耗食物的速度倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast wild creatures consume food.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "allowflyercarrypve",
+   "keys": [
+    "AllowFlyerCarryPvE"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "生物",
+   "label": "飞行宠抓物",
+   "label_en": "Flyer carry in PvE",
+   "desc_zh": "True 时 PvE 中飞行生物可抓起野生生物。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, flyers can pick up wild creatures in PvE.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "busetamelimitforstructuresonly",
+   "keys": [
+    "bUseTameLimitForStructuresOnly"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "生物",
+   "label": "驯养单位仅限平台鞍",
+   "label_en": "Tame units for platforms only",
+   "desc_zh": "True 时驯养单位只对带建筑的平台鞍和木筏计数，其他生物不受限。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, tame units only count platforms with structures and rafts, effectively removing the limit for other tames.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "matingspeedmultiplier",
+   "keys": [
+    "MatingSpeedMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "交配速度",
+   "label_en": "Mating speed",
+   "desc_zh": "交配完成速度倍率，2=时间减半。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast mating completes. 2 = half the time.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "matingintervalmultiplier",
+   "keys": [
+    "MatingIntervalMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "交配间隔",
+   "label_en": "Mating interval",
+   "desc_zh": "两次交配之间的冷却倍率（反比：越小越快，0.5=快一半）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the cooldown between matings. Inverse: lower = sooner (0.5 = 50% sooner).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "layeggintervalmultiplier",
+   "keys": [
+    "LayEggIntervalMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "产蛋间隔",
+   "label_en": "Egg laying interval",
+   "desc_zh": "未受精蛋产出间隔倍率，越大间隔越长。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the time between unfertilised eggs being laid. Higher = longer interval.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "allowanyonebabyimprintcuddle",
+   "keys": [
+    "AllowAnyoneBabyImprintCuddle"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "繁殖",
+   "label": "允许其他玩家完成留痕",
+   "label_en": "Anyone can cuddle",
+   "desc_zh": "True 时任何人都能照顾幼崽留痕，不限于留痕者本人。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, anyone can care for a baby, not just the player who imprints on it.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "freezereaperpregnancy",
+   "keys": [
+    "FreezeReaperPregnancy"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "繁殖",
+   "label": "冻结死神妊娠",
+   "label_en": "Freeze Reaper pregnancy",
+   "desc_zh": "True 时冻结死神王（Reaper King）妊娠计时与经验获取。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, freezes the Reaper King pregnancy timer and XP gain. Undocumented by Wildcard.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "babyfoodconsumptionspeedmultiplier",
+   "keys": [
+    "BabyFoodConsumptionSpeedMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "宝宝食物消耗速度",
+   "label_en": "Baby food consumption",
+   "desc_zh": "幼崽进食速度倍率，越低越省粮。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast babies eat. Lower = less food used.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "babymaturespeedmultiplier",
+   "keys": [
+    "BabyMatureSpeedMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "幼崽成长速度",
+   "label_en": "Baby maturation speed",
+   "desc_zh": "幼崽成长速度倍率，越高越快。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast babies grow up. Higher = faster.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "babyimprintamountmultiplier",
+   "keys": [
+    "BabyImprintAmountMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "每次留痕量",
+   "label_en": "Imprint amount per cuddle",
+   "desc_zh": "每次抚摸留痕增加的印记百分比倍率（对所有物种）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the imprint percentage gained per cuddle, for all species.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "babyimprintingstatscalemultiplier",
+   "keys": [
+    "BabyImprintingStatScaleMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "留痕属性系数",
+   "label_en": "Imprint stat bonus",
+   "desc_zh": "留痕质量对属性加成的倍率，0=无加成。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how much imprinting quality boosts stats. 0 effectively disables the bonus.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "babycuddleloseimprintqualityspeedmultiplier",
+   "keys": [
+    "BabyCuddleLoseImprintQualitySpeedMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "留痕度降低系数",
+   "label_en": "Imprint loss speed",
+   "desc_zh": "宽限期过后留痕质量下降的速度倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast imprinting quality drops after the grace period.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "babycuddlegraceperiodmultiplier",
+   "keys": [
+    "BabyCuddleGracePeriodMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "留痕效果持续时长的系数",
+   "label_en": "Imprint grace period",
+   "desc_zh": "留痕可迟到多久才开始掉质量的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how long you can be late for a cuddle before imprinting quality starts to drop.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "babycuddleintervalmultiplier",
+   "keys": [
+    "BabyCuddleIntervalMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "留痕间隔系数",
+   "label_en": "Imprint interval",
+   "desc_zh": "留痕请求的间隔倍率（1=8 小时），越小越频繁、每次成长留痕越多。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the time between imprint requests (8 hours at 1). Lower = more frequent requests and more imprint per maturation.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "bdisabledinobreeding",
+   "keys": [
+    "bDisableDinoBreeding"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "禁止繁殖",
+   "label_en": "Disable breeding",
+   "desc_zh": "True 时不能繁殖。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, tames cannot be bred.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "disableimprintdinobuff",
+   "keys": [
+    "DisableImprintDinoBuff"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "繁殖",
+   "label": "禁用恐龙留痕增益",
+   "label_en": "Disable imprint rider buff",
+   "desc_zh": "True 时取消骑乘者留痕带来的伤害/抗性加成。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, disables the damage/resistance bonus a creature gets when ridden by the player who imprinted it.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "preventmateboost",
+   "keys": [
+    "PreventMateBoost"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "繁殖",
+   "label": "禁用配偶加成",
+   "label_en": "Disable mate boost",
+   "desc_zh": "True 时生物得不到配偶加成。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, creatures do not get the mate boost buff.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "egghatchspeedmultiplier",
+   "keys": [
+    "EggHatchSpeedMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "繁殖",
+   "label": "蛋孵化速度",
+   "label_en": "Egg hatch speed",
+   "desc_zh": "受精蛋孵化（含妊娠）速度倍率，越高越快。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast fertilised eggs hatch (and gestation). Higher = faster.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "pveallowstructuresatsupplydrops",
+   "keys": [
+    "PvEAllowStructuresAtSupplyDrops"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "PvE 可在空投旁建造",
+   "label_en": "Build near supply drops in PvE",
+   "desc_zh": "True 时 PvE 可在补给箱附近建建筑。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, allows building near supply drop points in PvE.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "maxplatformsaddlestructurelimit",
+   "keys": [
+    "MaxPlatformSaddleStructureLimit"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "全图平台鞍上限",
+   "label_en": "Max platform saddles on map",
+   "desc_zh": "全图平台鞍和木筏的最大数量。",
+   "type": "num",
+   "default": 75,
+   "advanced": true,
+   "desc": "Maximum number of platform saddles and rafts on the whole map.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 1000,
+   "step": 1
+  },
+  {
+   "id": "maxtraincars",
+   "keys": [
+    "MaxTrainCars"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "列车车厢上限",
+   "label_en": "Max train cars",
+   "desc_zh": "每列火车的最大车厢数。",
+   "type": "num",
+   "default": 8,
+   "advanced": true,
+   "desc": "Maximum number of carts per train.",
+   "orig_type": "int",
+   "min": 1,
+   "max": 50,
+   "step": 1
+  },
+  {
+   "id": "limitgeneratorsnum",
+   "keys": [
+    "LimitGeneratorsNum"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "发电机数量上限",
+   "label_en": "Generator limit",
+   "desc_zh": "在 LimitGeneratorsRange 范围内允许的发电机上限。",
+   "type": "num",
+   "default": 3,
+   "advanced": true,
+   "desc": "Maximum generators in the area set by LimitGeneratorsRange.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "id": "limitgeneratorsrange",
+   "keys": [
+    "LimitGeneratorsRange"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "发电机限制范围",
+   "label_en": "Generator limit range",
+   "desc_zh": "发电机数量限制的半径（虚幻单位）。",
+   "type": "num",
+   "default": 15000,
+   "advanced": true,
+   "desc": "Radius in Unreal units used for the generator limit.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 100000,
+   "step": 500
+  },
+  {
+   "id": "ignorelimitmaxstructuresinrangetypeflag",
+   "keys": [
+    "IgnoreLimitMaxStructuresInRangeTypeFlag"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "取消装饰物数量限制",
+   "label_en": "Remove decorative structure limit",
+   "desc_zh": "True 时取消 150 个装饰物（旗帜/告示牌/标本等）的上限。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, removes the limit of 150 decorative structures (flags, signs, dermis, etc.).",
+   "orig_type": "bool"
+  },
+  {
+   "id": "structuredamagerepaircooldown",
+   "keys": [
+    "StructureDamageRepairCooldown"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "受伤后修复冷却(秒)",
+   "label_en": "Repair cooldown after damage",
+   "desc_zh": "建筑受伤后多久才能修复，0=无冷却。",
+   "type": "num",
+   "default": 180,
+   "advanced": false,
+   "desc": "Seconds after taking damage before a structure can be repaired. 0 disables the cooldown.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 3600,
+   "step": 10
+  },
+  {
+   "id": "onlydecayunsnappedcorestructures",
+   "keys": [
+    "OnlyDecayUnsnappedCoreStructures"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "只腐化未贴合核心建筑",
+   "label_en": "Only decay unsnapped core pieces",
+   "desc_zh": "True 时只有未贴合的核心建筑会腐化，可抑制柱子和地基乱建。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, only unsnapped core structures decay. Helps against pillar and foundation spam.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "onlyautodestroycorestructures",
+   "keys": [
+    "OnlyAutoDestroyCoreStructures"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "只自动清除核心建筑",
+   "label_en": "Only auto-destroy core pieces",
+   "desc_zh": "True 时只自动清除核心/地基类建筑（其上的物品随之清除）。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, only core/foundation structures auto-destroy (things on them still go with them).",
+   "orig_type": "bool"
+  },
+  {
+   "id": "ballowplatformsaddlemultifloors",
+   "keys": [
+    "bAllowPlatformSaddleMultiFloors"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "多层平台",
+   "label_en": "Multi-floor platforms",
+   "desc_zh": "True 时平台鞍可搭多层。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, platform saddles can have multiple floors.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "alwaysallowstructurepickup",
+   "keys": [
+    "AlwaysAllowStructurePickup"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "始终允许快速拾取",
+   "label_en": "Always allow pickup",
+   "desc_zh": "True 时取消放置后快速拾取的时间限制。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, removes the time limit on quick structure pickup.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "maxstructuresinsmallradius",
+   "keys": [
+    "MaxStructuresInSmallRadius"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "小半径内建筑上限",
+   "label_en": "Max structures in small radius",
+   "desc_zh": "玩家周围小半径内的建筑上限，0=禁用（官服 40）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Maximum structures within RadiusStructuresInSmallRadius of the player. 0 = disabled (official uses 40). Undocumented by Wildcard.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 1000,
+   "step": 1
+  },
+  {
+   "id": "radiusstructuresinsmallradius",
+   "keys": [
+    "RadiusStructuresInSmallRadius"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "小半径大小",
+   "label_en": "Small radius size",
+   "desc_zh": "MaxStructuresInSmallRadius 使用的半径（虚幻单位，官服 225）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Radius in Unreal units used by MaxStructuresInSmallRadius (official uses 225). Undocumented by Wildcard.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10000,
+   "step": 25
+  },
+  {
+   "id": "bpassivedefensesdamageriderlessdinos",
+   "keys": [
+    "bPassiveDefensesDamageRiderlessDinos"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "尖刺伤害无主生物",
+   "label_en": "Spikes hit riderless creatures",
+   "desc_zh": "True 时尖刺墙伤害野生和无骑手生物。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, spike walls damage wild and riderless creatures.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "overridestructureplatformprevention",
+   "keys": [
+    "OverrideStructurePlatformPrevention"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "平台可放炮塔",
+   "label_en": "Turrets on platforms",
+   "desc_zh": "True 时平台鞍上可建炮塔和尖刺且生效。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, turrets and spike structures can be built and work on platform saddles.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "perplatformmaxstructuresmultiplier",
+   "keys": [
+    "PerPlatformMaxStructuresMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "平台建筑上限",
+   "label_en": "Platform structure limit",
+   "desc_zh": "平台鞍和木筏上允许建筑数量的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the maximum number of structures allowed on platform saddles and rafts.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "platformsaddlebuildareaboundsmultiplier",
+   "keys": [
+    "PlatformSaddleBuildAreaBoundsMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "平台建造范围",
+   "label_en": "Platform build area",
+   "desc_zh": "平台鞍上建筑可延伸范围的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how far from a platform structures can be placed.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "allowcryofridgeonsaddle",
+   "keys": [
+    "AllowCryoFridgeOnSaddle"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "平台鞍可放低温冰箱",
+   "label_en": "Cryofridge on saddles",
+   "desc_zh": "True 时平台鞍和木筏上可建低温冰箱。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, Cryofridges can be built on platform saddles and rafts.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "maxgateframeonsaddles",
+   "keys": [
+    "MaxGateFrameOnSaddles"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "平台鞍最大大门框数",
+   "label_en": "Max gateways on platform saddles",
+   "desc_zh": "每个平台鞍允许的大门框数量，0=不允许，不追溯。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Maximum gateways per platform saddle. 0 = none allowed. Not retroactive.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "id": "structuredamagemultiplier",
+   "keys": [
+    "StructureDamageMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "建筑伤害",
+   "label_en": "Structure damage",
+   "desc_zh": "尖刺墙等建筑造成伤害的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the damage dealt by structures such as spike walls.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "structureresistancemultiplier",
+   "keys": [
+    "StructureResistanceMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "建筑抗性",
+   "label_en": "Structure resistance",
+   "desc_zh": "建筑受到伤害的倍率（反比：越低越耐打）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the damage structures receive. Inverse: lower = tougher (0.5 = half damage taken).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "pvestructuredecayperiodmultiplier",
+   "keys": [
+    "PvEStructureDecayPeriodMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "建筑物自动损毁倒计时系数",
+   "label_en": "Structure decay period",
+   "desc_zh": "建筑腐化时间倍率（2=两倍长），开启腐化时 PvP/PvE 均生效。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales structure decay times (2 = twice as long). Works in PvP and PvE when decay is enabled.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "structurepreventresourceradiusmultiplier",
+   "keys": [
+    "StructurePreventResourceRadiusMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "建筑禁刷资源半径",
+   "label_en": "Structure resource block radius",
+   "desc_zh": "同 Game.ini 的资源禁刷半径（建筑），两处都设都会生效。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Same as ResourceNoReplenishRadiusStructures in Game.ini; both are applied if set.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "forceallstructurelocking",
+   "keys": [
+    "ForceAllStructureLocking"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "建筑默认上锁",
+   "label_en": "Lock structures by default",
+   "desc_zh": "True 时所有建筑默认锁定。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, all structures are locked by default.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "structurepickupholdduration",
+   "keys": [
+    "StructurePickupHoldDuration"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "快速拾取长按时间(秒)",
+   "label_en": "Pickup hold time",
+   "desc_zh": "快速拾取需长按的秒数，0=立即。",
+   "type": "num",
+   "default": 0.5,
+   "advanced": false,
+   "desc": "Seconds to hold for quick pickup. 0 = instant.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "fastdecayinterval",
+   "keys": [
+    "FastDecayInterval"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "快速腐烂间隔(秒)",
+   "label_en": "Fast decay interval",
+   "desc_zh": "“快速腐烂”结构的腐化秒数（需开启未贴合核心建筑快速腐烂）。",
+   "type": "num",
+   "default": 43200,
+   "advanced": true,
+   "desc": "Seconds before \"fast decay\" structures decay. Requires FastDecayUnsnappedCoreStructures.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 2592000,
+   "step": 3600
+  },
+  {
+   "id": "bignorestructurespreventionvolumes",
+   "keys": [
+    "bIgnoreStructuresPreventionVolumes"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "忽略禁建区",
+   "label_en": "Ignore no-build zones",
+   "desc_zh": "True 时可无视禁建区建造（如方尖碑附近）。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, allows building where it is normally blocked, such as near obelisks.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "enableextrastructurepreventionvolumes",
+   "keys": [
+    "EnableExtraStructurePreventionVolumes"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "扩大资源点附近禁造区域的大小",
+   "label_en": "Extra no-build zones",
+   "desc_zh": "True 时部分资源丰富区域禁止建造（如孤岛主要山脉周围）。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, blocks building in some resource-rich areas, such as around the major mountains on The Island.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "structurepickuptimeafterplacement",
+   "keys": [
+    "StructurePickupTimeAfterPlacement"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "拾取时限(秒)",
+   "label_en": "Pickup window",
+   "desc_zh": "放置后多少秒内可快速拾取。",
+   "type": "num",
+   "default": 30,
+   "advanced": false,
+   "desc": "Seconds after placement during which a structure can be quick-picked-up.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 3600,
+   "step": 1
+  },
+  {
+   "id": "bunkerunderhpthresholddmgmultiplier",
+   "keys": [
+    "BunkerUnderHPThresholdDmgMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "掩体低血量受伤倍率",
+   "label_en": "Bunker damage below threshold",
+   "desc_zh": "掩体低于 EnemyAccessBunkerHPThreshold 后的受伤倍率。",
+   "type": "num",
+   "default": 0.05,
+   "advanced": true,
+   "desc": "Damage multiplier for a bunker once it is below EnemyAccessBunkerHPThreshold.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "allowridingdinosinsidebunkers",
+   "keys": [
+    "AllowRidingDinosInsideBunkers"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "掩体内可骑生物",
+   "label_en": "Ride creatures in bunkers",
+   "desc_zh": "False 时掩体内不能骑生物。",
+   "type": "bool",
+   "default": true,
+   "advanced": true,
+   "desc": "If false, creatures cannot be ridden inside bunkers.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "allowdinoaiinsidebunkers",
+   "keys": [
+    "AllowDinoAIInsideBunkers"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "掩体内生物 AI",
+   "label_en": "Creature AI in bunkers",
+   "desc_zh": "False 时掩体内生物 AI 关闭。",
+   "type": "bool",
+   "default": true,
+   "advanced": true,
+   "desc": "If false, creature AI is disabled inside bunkers.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "enemyaccessbunkerhpthreshold",
+   "keys": [
+    "EnemyAccessBunkerHPThreshold"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "掩体敌人进入血量阈值",
+   "label_en": "Bunker enemy access threshold",
+   "desc_zh": "掩体血量低于此比例（0.25=25%）时敌人可进入。",
+   "type": "num",
+   "default": 0.25,
+   "advanced": true,
+   "desc": "Fraction of health (0.25 = 25%) below which enemies can access a bunker.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  {
+   "id": "mindistancebetweenbunkers",
+   "keys": [
+    "MinDistanceBetweenBunkers"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "掩体最小间距",
+   "label_en": "Minimum bunker spacing",
+   "desc_zh": "两个掩体之间的最小距离（虚幻单位）。",
+   "type": "num",
+   "default": 3000,
+   "advanced": true,
+   "desc": "Minimum distance between bunkers, in Unreal units.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100000,
+   "step": 100
+  },
+  {
+   "id": "allowbunkermodulesaboveground",
+   "keys": [
+    "AllowBunkerModulesAboveGround"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "掩体模块可建在地上",
+   "label_en": "Bunker modules above ground",
+   "desc_zh": "True 时掩体模块可放在地面以上。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, bunker modules can be placed above ground.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "fastdecayunsnappedcorestructures",
+   "keys": [
+    "FastDecayUnsnappedCoreStructures"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "未贴合核心建筑快速腐烂",
+   "label_en": "Fast decay for unsnapped core pieces",
+   "desc_zh": "True 时未贴合的地基/柱子/栅栏/Tek 存储按快速腐烂间隔腐化。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, unsnapped foundations, pillars, fences and Tek dedicated storage decay after FastDecayInterval.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "limitbunkerspertribenum",
+   "keys": [
+    "LimitBunkersPerTribeNum"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "每部落掩体数",
+   "label_en": "Bunkers per tribe",
+   "desc_zh": "开启“限制每部落掩体”时每部落的掩体上限。",
+   "type": "num",
+   "default": 3,
+   "advanced": false,
+   "desc": "Maximum bunkers per tribe when LimitBunkersPerTribe is true.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "id": "bhardlimitturretsinrange",
+   "keys": [
+    "bHardLimitTurretsInRange"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "炮塔上限追溯生效",
+   "label_en": "Retroactive turret limit",
+   "desc_zh": "True 时炮塔上限对已有炮塔也追溯生效。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, the turret limit is applied retroactively to existing turrets.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "dinoturretdamagemultiplier",
+   "keys": [
+    "DinoTurretDamageMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "炮塔对生物伤害",
+   "label_en": "Turret damage to creatures",
+   "desc_zh": "炮塔对生物伤害的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the damage turrets deal to creatures.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "limitturretsnum",
+   "keys": [
+    "LimitTurretsNum"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "炮塔数量上限",
+   "label_en": "Turret limit",
+   "desc_zh": "LimitTurretsRange 范围内的炮塔上限。",
+   "type": "num",
+   "default": 100,
+   "advanced": false,
+   "desc": "Maximum number of turrets in the area set by LimitTurretsRange.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 1000,
+   "step": 1
+  },
+  {
+   "id": "limitturretsrange",
+   "keys": [
+    "LimitTurretsRange"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "炮塔限制范围",
+   "label_en": "Turret limit range",
+   "desc_zh": "炮塔数量限制的半径（虚幻单位）。",
+   "type": "num",
+   "default": 10000,
+   "advanced": true,
+   "desc": "Radius in Unreal units used for the turret limit.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100000,
+   "step": 500
+  },
+  {
+   "id": "allowbunkersinpreventionzones",
+   "keys": [
+    "AllowBunkersInPreventionZones"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "禁建区内可建掩体",
+   "label_en": "Bunkers in no-build zones",
+   "desc_zh": "True 时禁建区内可建掩体。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, bunkers can be placed in structure prevention zones.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "allowbunkermodulesinpreventionzones",
+   "keys": [
+    "AllowBunkerModulesInPreventionZones"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "禁建区内可放掩体模块",
+   "label_en": "Bunker modules in no-build zones",
+   "desc_zh": "True 时禁建区内可放掩体模块。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, bunker modules can be placed in structure prevention zones.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "disablestructuredecaypve",
+   "keys": [
+    "DisableStructureDecayPvE"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "禁用建筑物自动损毁",
+   "label_en": "Disable structure decay in PvE",
+   "desc_zh": "True 时 PvE 中玩家建筑不会腐化。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, player structures do not decay over time in PvE.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bdisablestructureplacementcollision",
+   "keys": [
+    "bDisableStructurePlacementCollision"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "禁用建筑碰撞检测",
+   "label_en": "Disable placement collision",
+   "desc_zh": "True 时建筑可穿入地形。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, structures can clip into terrain.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "autodestroyoldstructuresmultiplier",
+   "keys": [
+    "AutoDestroyOldStructuresMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "自动清除计时",
+   "label_en": "Auto-destroy timer",
+   "desc_zh": "附近无人多久后自动清除建筑（腐化周期的倍数，1=启用，需 -AutoDestroyStructures）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Time with no tribe nearby before structures auto-destroy, as a multiple of their decay period. 1 enables it. Requires -AutoDestroyStructures.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "themaxstructuresinrange",
+   "keys": [
+    "TheMaxStructuresInRange"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "范围内建筑上限",
+   "label_en": "Max structures in range",
+   "desc_zh": "固定半径内可建建筑的最大数量。",
+   "type": "num",
+   "default": 10500,
+   "advanced": false,
+   "desc": "Maximum structures that can be built within a fixed (hard-coded) radius.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 100000,
+   "step": 100
+  },
+  {
+   "id": "limitbunkerspertribe",
+   "keys": [
+    "LimitBunkersPerTribe"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "建筑",
+   "label": "限制每部落掩体数",
+   "label_en": "Limit bunkers per tribe",
+   "desc_zh": "True 时按“每部落掩体数”限制掩体数量。",
+   "type": "bool",
+   "default": true,
+   "advanced": false,
+   "desc": "If true, the number of bunkers per tribe is limited to LimitBunkersPerTribeNum.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "blimitturretsinrange",
+   "keys": [
+    "bLimitTurretsInRange"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "限制范围内炮塔数",
+   "label_en": "Limit turrets in range",
+   "desc_zh": "False 时取消范围内自动炮塔数量上限（含植物 X）。",
+   "type": "bool",
+   "default": true,
+   "advanced": false,
+   "desc": "If false, removes the limit on automated turrets (including Plant Species X) in an area.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bflyerplatformallowunaligneddinobasing",
+   "keys": [
+    "bFlyerPlatformAllowUnalignedDinoBasing"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "建筑",
+   "label": "非联盟生物可上飞行平台",
+   "label_en": "Non-allied creatures on flying platforms",
+   "desc_zh": "True 时非联盟生物可站在飞行风神平台上。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, any non-allied tame can stand on flying Quetzal platforms.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "craftingskillbonusmultiplier",
+   "keys": [
+    "CraftingSkillBonusMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "制作技能加成",
+   "label_en": "Crafting skill bonus",
+   "desc_zh": "制作技能属性加成的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the bonus from the Crafting Skill stat.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "bdisablewirelesscraftingforstructures",
+   "keys": [
+    "bDisableWirelessCraftingForStructures"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "建筑物品栏禁用无线制作",
+   "label_en": "Disable wireless crafting for structures",
+   "desc_zh": "True 时不能用建筑物品栏无线制作。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, wireless crafting is disabled from structure inventories.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "limitnonplayerdroppeditemscount",
+   "keys": [
+    "LimitNonPlayerDroppedItemsCount"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "掉落物数量上限",
+   "label_en": "Dropped item limit",
+   "desc_zh": "LimitNonPlayerDroppedItemsRange 范围内非玩家掉落物上限，0=不限（官服 600）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Maximum non-player dropped items in the area set by LimitNonPlayerDroppedItemsRange. 0 = no limit (official uses 600).",
+   "orig_type": "int",
+   "min": 0,
+   "max": 10000,
+   "step": 10
+  },
+  {
+   "id": "limitnonplayerdroppeditemsrange",
+   "keys": [
+    "LimitNonPlayerDroppedItemsRange"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "掉落物限制范围",
+   "label_en": "Dropped item limit range",
+   "desc_zh": "掉落物数量限制的半径（虚幻单位，官服 1600）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Radius in Unreal units for the dropped item limit (official uses 1600).",
+   "orig_type": "int",
+   "min": 0,
+   "max": 100000,
+   "step": 100
+  },
+  {
+   "id": "wirelesscraftingrangeoverride",
+   "keys": [
+    "WirelessCraftingRangeOverride"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "无线制作范围",
+   "label_en": "Wireless crafting range",
+   "desc_zh": "Tek 存储无线制作的半径（虚幻单位）。",
+   "type": "num",
+   "default": 3000,
+   "advanced": true,
+   "desc": "Range in Unreal units of wireless crafting from Tek dedicated storage.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 50000,
+   "step": 100
+  },
+  {
+   "id": "fuelconsumptionintervalmultiplier",
+   "keys": [
+    "FuelConsumptionIntervalMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "燃料消耗间隔",
+   "label_en": "Fuel consumption interval",
+   "desc_zh": "燃料消耗间隔倍率，越大燃料越耐用。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the interval between fuel consumption. Higher = fuel lasts longer.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "globalitemdecompositiontimemultiplier",
+   "keys": [
+    "GlobalItemDecompositionTimeMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "物品分解时间",
+   "label_en": "Dropped item lifetime",
+   "desc_zh": "掉落物和战利品袋的保留时间倍率，越大越久。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how long dropped items and loot bags last. Higher = longer.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "itemstacksizemultiplier",
+   "keys": [
+    "ItemStackSizeMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "物品与掉落",
+   "label": "物品堆叠上限",
+   "label_en": "Stack size",
+   "desc_zh": "所有物品堆叠数量的倍率（默认 1 个的除外）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales all item stack sizes, except items that stack to 1 by default.",
+   "orig_type": "float",
+   "min": 1,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "id": "bdisablewirelesscraftingforplayers",
+   "keys": [
+    "bDisableWirelessCraftingForPlayers"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "玩家物品栏禁用无线制作",
+   "label_en": "Disable wireless crafting for players",
+   "desc_zh": "True 时不能用玩家物品栏无线制作。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, wireless crafting is disabled from the player inventory.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bdisablewirelesscraftingfordinos",
+   "keys": [
+    "bDisableWirelessCraftingForDinos"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "生物物品栏禁用无线制作",
+   "label_en": "Disable wireless crafting for creatures",
+   "desc_zh": "True 时不能用生物物品栏无线制作。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, wireless crafting is disabled from creature inventories.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "globalpoweredbatterydurabilitydecreasepersecond",
+   "keys": [
+    "GlobalPoweredBatteryDurabilityDecreasePerSecond"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "电池耗电速度",
+   "label_en": "Battery drain rate",
+   "desc_zh": "通电设备中电池每秒损失的耐久。",
+   "type": "num",
+   "default": 3,
+   "advanced": true,
+   "desc": "Charge batteries lose this much durability per second in powered devices.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "bdisablelootcrates",
+   "keys": [
+    "bDisableLootCrates"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "禁用战利品箱",
+   "label_en": "Disable loot crates",
+   "desc_zh": "True 时不刷战利品箱（神器箱仍刷）。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, loot crates do not spawn (artifact crates still do).",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bdisablewirelesscrafting",
+   "keys": [
+    "bDisableWirelessCrafting"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "禁用无线制作",
+   "label_en": "Disable wireless crafting",
+   "desc_zh": "True 时制作不能从 Tek 存储取材料。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, crafting cannot pull resources from Tek dedicated storage.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "allowcratespawnsontopofstructures",
+   "keys": [
+    "AllowCrateSpawnsOnTopOfStructures"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "物品与掉落",
+   "label": "空投可落在建筑上",
+   "label_en": "Supply drops on structures",
+   "desc_zh": "True 时补给箱可落在建筑顶上而不被挡住。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, supply drops can land on top of structures instead of being blocked.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "globalspoilingtimemultiplier",
+   "keys": [
+    "GlobalSpoilingTimeMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "腐坏时间",
+   "label_en": "Spoil time",
+   "desc_zh": "易腐物品的腐坏时间倍率，越大越慢。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how long perishables last. Higher = slower spoiling.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "ballowcustomrecipes",
+   "keys": [
+    "bAllowCustomRecipes"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "自定义食谱",
+   "label_en": "Custom recipes",
+   "desc_zh": "False 时禁用自定义烹饪和食谱制作。",
+   "type": "bool",
+   "default": true,
+   "advanced": true,
+   "desc": "If false, disables custom cooking and recipe crafting.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "customrecipeskillmultiplier",
+   "keys": [
+    "CustomRecipeSkillMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "自定义食谱技能影响",
+   "label_en": "Custom recipe skill effect",
+   "desc_zh": "制作技能对自定义食谱影响的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how much the crafting skill affects custom recipes.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "customrecipeeffectivenessmultiplier",
+   "keys": [
+    "CustomRecipeEffectivenessMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "自定义食谱效果",
+   "label_en": "Custom recipe effectiveness",
+   "desc_zh": "自定义食谱效果的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the effectiveness of custom recipes.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "bloodforgereinforceresourcecostmultiplier",
+   "keys": [
+    "BloodforgeReinforceResourceCostMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "物品与掉落",
+   "label": "血炉强化材料消耗",
+   "label_en": "Bloodforge resource cost",
+   "desc_zh": "血炉强化物品的材料消耗倍率。",
+   "type": "num",
+   "default": 3,
+   "advanced": true,
+   "desc": "Scales the resource cost of reinforcing items at the Bloodforge.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 20,
+   "step": 0.1
+  },
+  {
+   "id": "bloodforgereinforcespeedmultiplier",
+   "keys": [
+    "BloodforgeReinforceSpeedMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "物品与掉落",
+   "label": "血炉强化速度",
+   "label_en": "Bloodforge reinforce speed",
+   "desc_zh": "血炉强化物品的速度倍率。",
+   "type": "num",
+   "default": 0.1,
+   "advanced": true,
+   "desc": "Scales how fast items are reinforced at the Bloodforge.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.05
+  },
+  {
+   "id": "bloodforgereinforceextradurability",
+   "keys": [
+    "BloodforgeReinforceExtraDurability"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "物品与掉落",
+   "label": "血炉强化额外耐久",
+   "label_en": "Bloodforge extra durability",
+   "desc_zh": "血炉强化物品时额外增加的耐久（0.3=+30%）。",
+   "type": "num",
+   "default": 0.3,
+   "advanced": true,
+   "desc": "Extra durability added when an item is reinforced at the Bloodforge (0.3 = +30%).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.05
+  },
+  {
+   "id": "supplycratelootqualitymultiplier",
+   "keys": [
+    "SupplyCrateLootQualityMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "补给箱战利品品质",
+   "label_en": "Supply crate loot quality",
+   "desc_zh": "补给箱物品品质倍率（1~5），也受难度影响。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the quality of items in supply crates (1 to 5). Also depends on difficulty.",
+   "orig_type": "float",
+   "min": 1,
+   "max": 5,
+   "step": 0.1
+  },
+  {
+   "id": "fishinglootqualitymultiplier",
+   "keys": [
+    "FishingLootQualityMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "物品与掉落",
+   "label": "钓鱼战利品品质",
+   "label_en": "Fishing loot quality",
+   "desc_zh": "钓鱼获得物品品质倍率（1~5）。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales the quality of fishing loot (1 to 5).",
+   "orig_type": "float",
+   "min": 1,
+   "max": 5,
+   "step": 0.1
+  },
+  {
+   "id": "clampitemstats",
+   "keys": [
+    "ClampItemStats"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "物品与掉落",
+   "label": "限制物品属性",
+   "label_en": "Clamp item stats",
+   "desc_zh": "True 时启用 ItemStatClamps 的属性限制。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, enables item stat clamping set with ItemStatClamps in Game.ini.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "clampitemspoilingtimes",
+   "keys": [
+    "ClampItemSpoilingTimes"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "物品与掉落",
+   "label": "限制腐坏时间",
+   "label_en": "Clamp spoil times",
+   "desc_zh": "True 时把腐坏时间限制在物品上限内，可防无限腐坏漏洞（可能与模组冲突）。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, clamps all spoil times to the item maximum. Cleans up infinite-spoil exploits; may conflict with mods.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "serverpve",
+   "keys": [
+    "serverPVE"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "PvP 与 PvE",
+   "label": "PVE模式",
+   "label_en": "PvE mode",
+   "desc_zh": "True 时关闭 PvP，以 PvE 模式运行。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, disables PvP and runs the server in PvE mode.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bincreasepvprespawninterval",
+   "keys": [
+    "bIncreasePvPRespawnInterval"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "PvP 复活惩罚",
+   "label_en": "PvP respawn penalty",
+   "desc_zh": "False 时关闭 PvP 中被同队连续击杀的额外复活时间。",
+   "type": "bool",
+   "default": true,
+   "advanced": false,
+   "desc": "If false, disables the extra respawn time when a player is killed repeatedly by a team in PvP.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "increasepvprespawnintervalmultiplier",
+   "keys": [
+    "IncreasePvPRespawnIntervalMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "PvP 复活惩罚倍率",
+   "label_en": "PvP respawn penalty scaling",
+   "desc_zh": "每次重复死亡累加的惩罚倍率（需开启 PvP 复活惩罚）。",
+   "type": "num",
+   "default": 2,
+   "advanced": true,
+   "desc": "Multiplier applied to the penalty for each repeated death. Requires bIncreasePvPRespawnInterval.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "increasepvprespawnintervalbaseamount",
+   "keys": [
+    "IncreasePvPRespawnIntervalBaseAmount"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "PvP 复活惩罚基数(秒)",
+   "label_en": "PvP respawn penalty base",
+   "desc_zh": "额外复活时间基数（需开启 PvP 复活惩罚）。",
+   "type": "num",
+   "default": 60,
+   "advanced": true,
+   "desc": "Extra respawn time in seconds. Requires bIncreasePvPRespawnInterval.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 3600,
+   "step": 5
+  },
+  {
+   "id": "increasepvprespawnintervalcheckperiod",
+   "keys": [
+    "IncreasePvPRespawnIntervalCheckPeriod"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "PvP 复活惩罚窗口(秒)",
+   "label_en": "PvP respawn penalty window",
+   "desc_zh": "多少秒内重复死亡会累加复活惩罚（需开启 PvP 复活惩罚）。",
+   "type": "num",
+   "default": 300,
+   "advanced": true,
+   "desc": "Seconds within which repeated deaths raise the respawn penalty. Requires bIncreasePvPRespawnInterval.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 3600,
+   "step": 10
+  },
+  {
+   "id": "pvpstructuredecay",
+   "keys": [
+    "PvPStructureDecay"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "PvP 与 PvE",
+   "label": "PvP 建筑腐化",
+   "label_en": "Structure decay in PvP",
+   "desc_zh": "True 时开启离线保护时 PvP 建筑仍会腐化。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, structures decay in PvP while offline raid protection is active.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "allowcavebuildingpvp",
+   "keys": [
+    "AllowCaveBuildingPvP"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "PvP 与 PvE",
+   "label": "PvP 洞穴建筑",
+   "label_en": "Cave building in PvP",
+   "desc_zh": "False 时 PvP 不能在洞穴内建造。",
+   "type": "bool",
+   "default": true,
+   "advanced": false,
+   "desc": "If false, prevents building in caves in PvP.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "pvpdinodecay",
+   "keys": [
+    "PvPDinoDecay"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "PvP 与 PvE",
+   "label": "PvP 生物腐化",
+   "label_en": "Tame decay in PvP",
+   "desc_zh": "True 时开启离线保护时 PvP 生物仍会腐化。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, tames decay in PvP while offline raid protection is active.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "ignorepvpmountedweaponryrestrictions",
+   "keys": [
+    "IgnorePVPMountedWeaponryRestrictions"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "PvP 与 PvE",
+   "label": "PvP 骑乘武器限制放宽",
+   "label_en": "Weapons on restricted mounts in PvP",
+   "desc_zh": "True 时骑乘 Rhyniognatha、Megalania、Rock Drake、Ravager 时可用武器。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, riders of Rhyniognatha, Megalania, Rock Drake and Ravager can use weapons on PvP servers.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bautopveusesystemtime",
+   "keys": [
+    "bAutoPvEUseSystemTime"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "使用系统时间",
+   "label_en": "Scheduled PvE uses real time",
+   "desc_zh": "True 时定时 PvE 用服务器系统时钟而非游戏内时间。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, the PvE schedule uses the server system clock instead of in-game time.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bautopvetimer",
+   "keys": [
+    "bAutoPvETimer"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "使用计时器",
+   "label_en": "Scheduled PvE",
+   "desc_zh": "True 时服务器在 AutoPvEStartTimeSeconds 到 AutoPvEStopTimeSeconds 之间自动切 PvE。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, the server switches to PvE between AutoPvEStartTimeSeconds and AutoPvEStopTimeSeconds.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "allowcavebuildingpve",
+   "keys": [
+    "AllowCaveBuildingPvE"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "PvP 与 PvE",
+   "label": "允许洞穴建筑",
+   "label_en": "Cave building in PvE",
+   "desc_zh": "True 时 PvE 允许在洞穴内建造。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, allows building in caves in PvE.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "forceallowcaveflyers",
+   "keys": [
+    "ForceAllowCaveFlyers"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "PvP 与 PvE",
+   "label": "允许洞穴飞行",
+   "label_en": "ForceAllowCaveFlyers",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "",
+   "desc_zh": "允许飞行生物进入洞穴（游戏内高级设置写入 GameUserSettings.ini 的键）。",
+   "custom": true
+  },
+  {
+   "id": "bpveallowtribewarcancel",
+   "keys": [
+    "bPvEAllowTribeWarCancel"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "允许部落取消宣战",
+   "label_en": "Allow tribe war cancel",
+   "desc_zh": "True 时开战前可取消已约定的部落战争。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, an agreed war can be cancelled before it starts.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bpveallowtribewar",
+   "keys": [
+    "bPvEAllowTribeWar"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "允许部落宣战",
+   "label_en": "Allow tribe wars in PvE",
+   "desc_zh": "False 时 PvE 中部落之间不能宣战。",
+   "type": "bool",
+   "default": true,
+   "advanced": false,
+   "desc": "If false, tribes cannot declare war on each other in PvE.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "allowmultipleattachedc4",
+   "keys": [
+    "AllowMultipleAttachedC4"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "PvP 与 PvE",
+   "label": "单生物可多枚 C4",
+   "label_en": "Multiple C4 per creature",
+   "desc_zh": "True 时同一生物可贴多个 C4。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, more than one C4 can be attached to a creature.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "pvpzonestructuredamagemultiplier",
+   "keys": [
+    "PvPZoneStructureDamageMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "洞穴建筑受伤倍率",
+   "label_en": "Cave structure damage",
+   "desc_zh": "洞穴内/附近建筑的受伤倍率（1=与地面相同）。",
+   "type": "num",
+   "default": 6,
+   "advanced": false,
+   "desc": "Scales damage to structures in or near caves. 1 = same as on the surface.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 20,
+   "step": 0.1
+  },
+  {
+   "id": "preventofflinepvpconnectioninvincibleinterval",
+   "keys": [
+    "PreventOfflinePvPConnectionInvincibleInterval"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "登录无敌时间(秒)",
+   "label_en": "Login invulnerability",
+   "desc_zh": "玩家登录后多少秒内不会受伤。",
+   "type": "num",
+   "default": 5,
+   "advanced": true,
+   "desc": "Seconds a player cannot take damage after logging in.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 600,
+   "step": 1
+  },
+  {
+   "id": "bpvedisablefriendlyfire",
+   "keys": [
+    "bPvEDisableFriendlyFire"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "禁用友伤（PvE）",
+   "label_en": "Disable friendly fire (PvE)",
+   "desc_zh": "True 时 PvE 服禁用友军伤害。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, disables friendly fire on PvE servers.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bdisablefriendlyfire",
+   "keys": [
+    "bDisableFriendlyFire"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "禁用友伤（PvP）",
+   "label_en": "Disable friendly fire (PvP)",
+   "desc_zh": "True 时同部落成员/生物/建筑互不伤害。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, tribe mates, tames and structures cannot damage each other.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "preventofflinepvpinterval",
+   "keys": [
+    "PreventOfflinePvPInterval"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "PvP 与 PvE",
+   "label": "离线保护延迟(秒)",
+   "label_en": "Offline raid protection delay",
+   "desc_zh": "最后一名成员下线后多少秒开始保护。",
+   "type": "num",
+   "default": 0,
+   "advanced": false,
+   "desc": "Seconds after the last member logs off before protection starts. Use a whole number.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 86400,
+   "step": 60
+  },
+  {
+   "id": "preventofflinepvp",
+   "keys": [
+    "PreventOfflinePvP"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "PvP 与 PvE",
+   "label": "离线突袭保护",
+   "label_en": "Offline raid protection",
+   "desc_zh": "True 时部落全员离线期间角色/生物/建筑无敌（PvE、PvP 均生效）。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, a tribe's characters, tames and structures become invulnerable when all members are offline. Works in PvE and PvP.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "autopvestoptimeseconds",
+   "keys": [
+    "AutoPvEStopTimeSeconds"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "自动停止时间(秒)",
+   "label_en": "Scheduled PvE end",
+   "desc_zh": "每天多少秒（0~86400）时 PvE 结束（需开启使用计时器）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Time of day in seconds (0 to 86400) when PvE ends. Requires bAutoPvETimer.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 86400,
+   "step": 60
+  },
+  {
+   "id": "autopvestarttimeseconds",
+   "keys": [
+    "AutoPvEStartTimeSeconds"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "PvP 与 PvE",
+   "label": "自动启用时间(秒)",
+   "label_en": "Scheduled PvE start",
+   "desc_zh": "每天多少秒（0~86400）时 PvE 开始（需开启使用计时器）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Time of day in seconds (0 to 86400) when PvE starts. Requires bAutoPvETimer.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 86400,
+   "step": 60
+  },
+  {
+   "id": "tribemergeallowed",
+   "keys": [
+    "TribeMergeAllowed"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "部落",
+   "label": "允许部落合并",
+   "label_en": "Allow tribe merges",
+   "desc_zh": "False 时部落不能合并。",
+   "type": "bool",
+   "default": true,
+   "advanced": true,
+   "desc": "If false, tribes cannot merge. Undocumented by Wildcard.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "preventoutoftribepincodeuse",
+   "keys": [
+    "PreventOutOfTribePinCodeUse"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "部落",
+   "label": "禁止外人用密码",
+   "label_en": "Block PINs for non-members",
+   "desc_zh": "True 时非本部落成员不能用门/储物箱等的密码。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, players outside the tribe cannot use PIN codes on doors, storage, etc. Undocumented by Wildcard.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "preventtribealliances",
+   "keys": [
+    "PreventTribeAlliances"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "部落",
+   "label": "禁用部落联盟",
+   "label_en": "Disable alliances",
+   "desc_zh": "True 时不能结盟。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, tribes cannot form alliances.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "tribelogdestroyedenemystructures",
+   "keys": [
+    "TribeLogDestroyedEnemyStructures"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "部落",
+   "label": "记录摧毁敌方建筑",
+   "label_en": "Log destroyed enemy structures",
+   "desc_zh": "True 时摧毁敌方建筑会写入部落日志。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, destroying enemy structures is shown in the tribe log.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "maxnumberofplayersintribe",
+   "keys": [
+    "MaxNumberOfPlayersInTribe"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "部落",
+   "label": "部落人数上限",
+   "label_en": "Max tribe size",
+   "desc_zh": "每个部落最大人数，0=不限，1=实际禁用部落。",
+   "type": "num",
+   "default": 0,
+   "advanced": false,
+   "desc": "Maximum players per tribe. 0 = unlimited, 1 effectively disables tribes.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 500,
+   "step": 1
+  },
+  {
+   "id": "tribemergecooldown",
+   "keys": [
+    "TribeMergeCooldown"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "部落",
+   "label": "部落合并冷却(秒)",
+   "label_en": "Tribe merge cooldown",
+   "desc_zh": "两次部落合并的间隔秒数（官服 86400）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Seconds between tribe merges (official uses 86400). Undocumented by Wildcard.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 604800,
+   "step": 60
+  },
+  {
+   "id": "tribetowerbonusmultiplier",
+   "keys": [
+    "TribeTowerBonusMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "部落",
+   "label": "部落塔加成",
+   "label_en": "Tribe Tower bonus",
+   "desc_zh": "部落塔（Tribe Tower）加成的倍率。",
+   "type": "num",
+   "default": 2,
+   "advanced": true,
+   "desc": "Multiplier for the Tribe Tower bonus.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "tribeslotreusecooldown",
+   "keys": [
+    "TribeSlotReuseCooldown"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "部落",
+   "label": "部落成员槽位复用冷却(秒)",
+   "label_en": "Tribe slot reuse cooldown",
+   "desc_zh": "成员离开后槽位锁定的秒数（3600=1 小时）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Seconds a slot stays locked after a member leaves (3600 = 1 hour).",
+   "orig_type": "float",
+   "min": 0,
+   "max": 604800,
+   "step": 60
+  },
+  {
+   "id": "tribenamechangecooldown",
+   "keys": [
+    "TribeNameChangeCooldown"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "部落",
+   "label": "部落改名冷却(分钟)",
+   "label_en": "Tribe rename cooldown",
+   "desc_zh": "两次改部落名之间的分钟数。",
+   "type": "num",
+   "default": 15,
+   "advanced": false,
+   "desc": "Minutes between tribe name changes.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100000,
+   "step": 5
+  },
+  {
+   "id": "maxtribelogs",
+   "keys": [
+    "MaxTribeLogs"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "部落",
+   "label": "部落日志条数",
+   "label_en": "Tribe log entries",
+   "desc_zh": "每个部落保留的日志条数。",
+   "type": "num",
+   "default": 400,
+   "advanced": false,
+   "desc": "Number of tribe log entries kept per tribe.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 5000,
+   "step": 50
+  },
+  {
+   "id": "allowhidedamagesourcefromlogs",
+   "keys": [
+    "AllowHideDamageSourceFromLogs"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "部落",
+   "label": "部落日志隐藏伤害来源",
+   "label_en": "Hide damage source in logs",
+   "desc_zh": "False 时部落日志会显示伤害来源。",
+   "type": "bool",
+   "default": true,
+   "advanced": true,
+   "desc": "If false, tribe logs show what caused damage.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "useastraeostraversalbuff",
+   "keys": [
+    "UseAstraeosTraversalBuff"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "世界",
+   "label": "Astraeos 生态传送",
+   "label_en": "Astraeos biome teleport",
+   "desc_zh": "True 时在 Astraeos 长按 R 进行生态区域传送。",
+   "type": "bool",
+   "default": true,
+   "advanced": true,
+   "desc": "If true, enables the Astraeos biome teleport by holding R.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "valgueromemorialentries",
+   "keys": [
+    "ValgueroMemorialEntries"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "Valguero 纪念碑名单",
+   "label_en": "Valguero memorial names",
+   "desc_zh": "Valguero 纪念碑显示的名字，用分号分隔、不加空格（Name1;Name2;）。",
+   "type": "str",
+   "default": "",
+   "advanced": true,
+   "desc": "Names shown on the Valguero Memorial, separated by semicolons with no spaces (Name1;Name2;).",
+   "orig_type": "string"
+  },
+  {
+   "id": "cropdecayspeedmultiplier",
+   "keys": [
+    "CropDecaySpeedMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "作物枯萎速度",
+   "label_en": "Crop decay speed",
+   "desc_zh": "种植槽中作物枯萎速度的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast crops decay in plots.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "cropgrowthspeedmultiplier",
+   "keys": [
+    "CropGrowthSpeedMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "作物生长速度",
+   "label_en": "Crop growth speed",
+   "desc_zh": "作物生长速度的倍率，越高越快。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how fast crops grow in plots. Higher = faster.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "bhexstoreallowonlyengramtradeoption",
+   "keys": [
+    "bHexStoreAllowOnlyEngramTradeOption"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "六边形商店仅卖印痕",
+   "label_en": "Hexagon store engrams only",
+   "desc_zh": "True 时六边形商店只能买印痕。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, only engrams can be bought from the hexagon store.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "hexagoncostmultiplier",
+   "keys": [
+    "HexagonCostMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "六边形商店价格",
+   "label_en": "Hexagon store prices",
+   "desc_zh": "六边形商店价格倍率（也影响 Club ARK 代币价格）。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Scales hexagon store prices. Also scales Club ARK token prices.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "basehexagonrewardmultiplier",
+   "keys": [
+    "BaseHexagonRewardMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "六边形奖励",
+   "label_en": "Hexagon rewards",
+   "desc_zh": "任务六边形奖励倍率（也影响 Club ARK 代币奖励）。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Scales hexagon rewards from missions. Also scales Club ARK token rewards.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "bgenesisusestructurespreventionvolumes",
+   "keys": [
+    "bGenesisUseStructuresPreventionVolumes"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "创世任务区禁建",
+   "label_en": "No building in Genesis mission areas",
+   "desc_zh": "True 时创世第一部分任务区域禁止建造。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, blocks building in mission areas on Genesis: Part 1.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "allowteksuitpowersingenesis",
+   "keys": [
+    "AllowTekSuitPowersInGenesis"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "世界",
+   "label": "创世可用 Tek 套装能力",
+   "label_en": "TEK suit powers on Genesis",
+   "desc_zh": "True 时 Tek 套装能力在创世第一部分生效。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, TEK suit powers work on Genesis: Part 1.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "outpostsigilrewardmultiplier",
+   "keys": [
+    "OutpostSigilRewardMultiplier"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "世界",
+   "label": "前哨符印奖励",
+   "label_en": "Outpost sigil rewards",
+   "desc_zh": "前哨任务符印奖励的倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Scales the sigils rewarded by outpost missions.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "worldbosskingkaijuspawntime",
+   "keys": [
+    "WorldBossKingKaijuSpawnTime"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "世界",
+   "label": "君王泰坦刷新时间",
+   "label_en": "King Titan spawn time",
+   "desc_zh": "游荡君王泰坦刷新时间（HH:MM:SS，UTC）。",
+   "type": "str",
+   "default": "19:00:00",
+   "advanced": true,
+   "desc": "Time (HH:MM:SS, in UTC) when the wandering King Titan spawns.",
+   "orig_type": "string"
+  },
+  {
+   "id": "starttimeoverride",
+   "keys": [
+    "StartTimeOverride",
+    "OverrideStartTime"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "世界",
+   "label": "启用游戏时间覆盖",
+   "label_en": "StartTimeOverride",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "启用后服务器从“覆盖的时间”开始计时。",
+   "desc_zh": "启用后服务器从“覆盖的时间”开始计时（对应 StartTimeOverride / OverrideStartTime）。",
+   "custom": true
+  },
+  {
+   "id": "basetemperaturemultiplier",
+   "keys": [
+    "BaseTemperatureMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "基础温度",
+   "label_en": "Base temperature",
+   "desc_zh": "地图基础温度倍率，越低越冷、越高越热。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Scales the map base temperature. Lower = colder, higher = hotter.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 5,
+   "step": 0.05
+  },
+  {
+   "id": "hairgrowthspeedmultiplier",
+   "keys": [
+    "HairGrowthSpeedMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "头发生长速度",
+   "label_en": "Hair growth speed",
+   "desc_zh": "头发生长速度倍率，0（ASA 默认）为不生长。",
+   "type": "num",
+   "default": 0,
+   "advanced": false,
+   "desc": "Scales hair growth. 0 (the ASA default) disables growth.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "usecorpselifespanmultiplier",
+   "keys": [
+    "UseCorpseLifeSpanMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "尸体与死亡箱保留时间",
+   "label_en": "Corpse and death box lifespan",
+   "desc_zh": "尸体和掉落死亡箱的保留时间倍率。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Scales the lifespan of corpses and dropped death boxes.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "globalcorpsedecompositiontimemultiplier",
+   "keys": [
+    "GlobalCorpseDecompositionTimeMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "尸体分解时间",
+   "label_en": "Corpse lifetime",
+   "desc_zh": "玩家与生物尸体保留时间的倍率，越大越久。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how long player and creature corpses last. Higher = longer.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "poopintervalmultiplier",
+   "keys": [
+    "PoopIntervalMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "排泄间隔",
+   "label_en": "Poop interval",
+   "desc_zh": "玩家排便频率的倍率，越高越少。",
+   "type": "num",
+   "default": 1,
+   "advanced": false,
+   "desc": "Scales how often survivors can poop. Higher = less often.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "bdisablehexagonstore",
+   "keys": [
+    "bDisableHexagonStore"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "禁用六边形商店",
+   "label_en": "Disable hexagon store",
+   "desc_zh": "True 时禁用创世六边形商店。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, disables the Genesis hexagon store.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bdisablegenesismissions",
+   "keys": [
+    "bDisableGenesisMissions"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "禁用创世任务",
+   "label_en": "Disable Genesis missions",
+   "desc_zh": "True 时禁用创世（Genesis）任务。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, disables missions on Genesis.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "randomsupplycratepoints",
+   "keys": [
+    "RandomSupplyCratePoints"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "世界",
+   "label": "空投随机位置",
+   "label_en": "Random supply drop locations",
+   "desc_zh": "True 时空投出现在随机位置（可能让 Ragnarok 神器无法获取）。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, supply drops appear at random locations. Can make Ragnarok artifacts inaccessible.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "starttimehour",
+   "keys": [
+    "StartTimeHour"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "世界",
+   "label": "覆盖的时间",
+   "label_en": "StartTimeHour",
+   "type": "num",
+   "default": -1,
+   "advanced": false,
+   "desc": "",
+   "desc_zh": "启用游戏时间覆盖时生效，0–24 小时。",
+   "custom": true,
+   "min": -1,
+   "max": 24,
+   "step": 0.25
+  },
+  {
+   "id": "maxhexagonspercharacter",
+   "keys": [
+    "MaxHexagonsPerCharacter"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "世界",
+   "label": "角色六边形上限",
+   "label_en": "Max hexagons per character",
+   "desc_zh": "每个角色最多持有的六边形数量（官服 2500000）。",
+   "type": "num",
+   "default": 2000000000,
+   "advanced": true,
+   "desc": "Maximum hexagons a character can hold (official uses 2500000).",
+   "orig_type": "int",
+   "min": 0,
+   "max": 2000000000,
+   "step": 100000
+  },
+  {
+   "id": "adjustablemutagenspawndelaymultiplier",
+   "keys": [
+    "AdjustableMutagenSpawnDelayMultiplier"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "世界",
+   "label": "诱变剂刷新延迟",
+   "label_en": "Mutagen spawn delay",
+   "desc_zh": "诱变剂（Mutagen）刷新间隔倍率（专用服 8 小时），越大越稀少。",
+   "type": "num",
+   "default": 1,
+   "advanced": true,
+   "desc": "Scales the Mutagen spawn interval (8 hours on dedicated servers). Higher = rarer.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 10,
+   "step": 0.1
+  },
+  {
+   "id": "forceresetwilddinos",
+   "keys": [
+    "ForceResetWildDinos"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "世界",
+   "label": "重置野生动物",
+   "label_en": "ForceResetWildDinos",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "",
+   "desc_zh": "开启后下次启动会强制重置野生恐龙（重新刷新）。",
+   "custom": true
+  },
+  {
+   "id": "bonlyallowspecifiedengrams",
+   "keys": [
+    "bOnlyAllowSpecifiedEngrams"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "印痕与点数",
+   "label": "仅允许指定印痕",
+   "label_en": "Only allow listed engrams",
+   "desc_zh": "True 时未在 OverrideEngramEntries 中列出的印痕隐藏并移除物品。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, engrams not listed in OverrideEngramEntries or OverrideNamedEngramEntries are hidden and their items removed.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "ballowunlimitedrespecs",
+   "keys": [
+    "bAllowUnlimitedRespecs"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "印痕与点数",
+   "label": "允许多次重置技能点",
+   "label_en": "Unlimited Mindwipe respecs",
+   "desc_zh": "True 时心灵净化药水无 24 小时冷却。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, Mindwipe Tonic can be used without the 24-hour cooldown.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bautounlockallengrams",
+   "keys": [
+    "bAutoUnlockAllEngrams"
+   ],
+   "file": "game",
+   "section": null,
+   "group": "印痕与点数",
+   "label": "解锁全部印痕",
+   "label_en": "Unlock all engrams",
+   "desc_zh": "True 时自动解锁所有印痕，忽略印痕覆盖设置。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, every engram is unlocked automatically. Ignores OverrideEngramEntries and OverrideNamedEngramEntries.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "npcnetworkstasisrangescalepercentend",
+   "keys": [
+    "NPCNetworkStasisRangeScalePercentEnd"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "NPC 静止范围缩放终值",
+   "label_en": "NPC stasis scaling end percent",
+   "desc_zh": "达到“结束人数”后使用的最低 NPC 网络静止范围比例（官服 0.5）。",
+   "type": "num",
+   "default": 0.55,
+   "advanced": true,
+   "desc": "Lowest NPC network stasis range scale used once the end player count is reached (official uses 0.5). INI only.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  {
+   "id": "npcnetworkstasisrangescaleplayercountend",
+   "keys": [
+    "NPCNetworkStasisRangeScalePlayerCountEnd"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "NPC 静止范围缩放结束人数",
+   "label_en": "NPC stasis scaling end players",
+   "desc_zh": "达到哪个在线人数后用终值，0=禁用（官服 70）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Online player count at which NPCNetworkStasisRangeScalePercentEnd is reached. 0 disables it (official uses 70). INI only.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 200,
+   "step": 1
+  },
+  {
+   "id": "npcnetworkstasisrangescaleplayercountstart",
+   "keys": [
+    "NPCNetworkStasisRangeScalePlayerCountStart"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "NPC 静止范围缩放起始人数",
+   "label_en": "NPC stasis scaling start players",
+   "desc_zh": "在线人数达到多少开始缩放 NPC 网络静止范围，0=禁用（官服 24）。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Online player count at which NPC network stasis range scaling starts. 0 disables it (official uses 24). INI only.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 200,
+   "step": 1
+  },
+  {
+   "id": "rconservergamelogbuffer",
+   "keys": [
+    "RCONServerGameLogBuffer"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "RCON 游戏日志缓冲",
+   "label_en": "RCON game log buffer",
+   "desc_zh": "保留多少行游戏日志供 RCON 发送。",
+   "type": "num",
+   "default": 600,
+   "advanced": true,
+   "desc": "How many lines of game log are kept for sending over RCON. Coded as a float but use a whole number.",
+   "orig_type": "int",
+   "min": 0,
+   "max": 10000,
+   "step": 50
+  },
+  {
+   "id": "banlisturl",
+   "keys": [
+    "BanListURL"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "全局封禁名单 URL",
+   "label_en": "Global ban list URL",
+   "desc_zh": "每 10 分钟拉取的封禁名单地址，需用双引号；官方 ASA 为 https://cdn2.arkdedicated.com/asa/BanList.txt。",
+   "type": "str",
+   "default": "",
+   "advanced": true,
+   "desc": "URL of a ban list fetched every 10 minutes. Must be in double quotes. The official ASA list is https://cdn2.arkdedicated.com/asa/BanList.txt. HTTP and HTTPS both work.",
+   "orig_type": "string"
+  },
+  {
+   "id": "globalvoicechat",
+   "keys": [
+    "globalVoiceChat"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "全局语音",
+   "label_en": "Global voice chat",
+   "desc_zh": "True 时语音全服可听，而不是仅附近。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, voice chat is heard server-wide instead of by proximity.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "customdynamicconfigurl",
+   "keys": [
+    "CustomDynamicConfigUrl"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "动态配置 URL",
+   "label_en": "Dynamic config URL",
+   "desc_zh": "动态配置 ini 直接链接，支持项可免重启生效（需 -UseDynamicConfig，用 HTTP）。",
+   "type": "str",
+   "default": "",
+   "advanced": true,
+   "desc": "Direct link to a dynamicconfig.ini file whose supported settings can change without a restart. Requires -UseDynamicConfig. Use HTTP.",
+   "orig_type": "string"
+  },
+  {
+   "id": "customlivetuningurl",
+   "keys": [
+    "CustomLiveTuningUrl"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "实时调参 URL",
+   "label_en": "Live tuning URL",
+   "desc_zh": "live tuning JSON 文件链接（官方 ASA 用 https://cdn2.arkdedicated.com/asa/livetuningoverloads.json）。",
+   "type": "str",
+   "default": "",
+   "advanced": true,
+   "desc": "Direct link to a live tuning JSON file. Official ASA servers use https://cdn2.arkdedicated.com/asa/livetuningoverloads.json.",
+   "orig_type": "string"
+  },
+  {
+   "id": "badwordlisturl",
+   "keys": [
+    "BadWordListURL"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "屏蔽词表 URL",
+   "label_en": "Bad words list URL",
+   "desc_zh": "名字与聊天过滤使用的屏蔽词表地址。",
+   "type": "str",
+   "default": "http://cdn2.arkdedicated.com/asa/badwords.txt",
+   "advanced": true,
+   "desc": "URL of the bad words list used by the name and chat filters.",
+   "orig_type": "string"
+  },
+  {
+   "id": "enableafkkickplayercountpercent",
+   "keys": [
+    "EnableAFKKickPlayerCountPercent"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "挂机踢人人数阈值",
+   "label_en": "Idle kick player threshold",
+   "desc_zh": "在线人数达到上限此比例（0~1）后才踢挂机玩家，0=总是踢。",
+   "type": "num",
+   "default": 0,
+   "advanced": true,
+   "desc": "Only kicks idle players once the online count reaches this fraction of max players (0 to 1, e.g. 0.9 = 90%). 0 = always. Undocumented by Wildcard.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  {
+   "id": "kickidleplayersperiod",
+   "keys": [
+    "KickIdlePlayersPeriod"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "挂机踢人时间(秒)",
+   "label_en": "Idle kick period",
+   "desc_zh": "玩家无操作多久被踢（需 -EnableIdlePlayerKick）。",
+   "type": "num",
+   "default": 3600,
+   "advanced": false,
+   "desc": "Seconds of inactivity before a player is kicked. Requires -EnableIdlePlayerKick.",
+   "orig_type": "float",
+   "min": 60,
+   "max": 86400,
+   "step": 60
+  },
+  {
+   "id": "alwaysnotifyplayerleft",
+   "keys": [
+    "AlwaysNotifyPlayerLeft"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "玩家离开总是提示",
+   "label_en": "Always notify when a player leaves",
+   "desc_zh": "True 时任何人离开服务器都会全服提示。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, everyone is notified when a player leaves the server.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "badwordwhitelisturl",
+   "keys": [
+    "BadWordWhiteListURL"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "白名单词表 URL",
+   "label_en": "Good words list URL",
+   "desc_zh": "过滤器允许放行的词表地址。",
+   "type": "str",
+   "default": "http://cdn2.arkdedicated.com/asa/goodwords.txt",
+   "advanced": true,
+   "desc": "URL of the whitelist of words that the filters should allow.",
+   "orig_type": "string"
+  },
+  {
+   "id": "adminlisturl",
+   "keys": [
+    "AdminListURL"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "管理员名单 URL",
+   "label_en": "Admin list URL",
+   "desc_zh": "远程管理员名单地址（替代 AllowedCheaterAccountIDs.txt），按刷新间隔更新。",
+   "type": "str",
+   "default": "",
+   "advanced": true,
+   "desc": "Web alternative to AllowedCheaterAccountIDs.txt for listing admins. Refreshed every UpdateAllowedCheatersInterval seconds.",
+   "orig_type": "string"
+  },
+  {
+   "id": "updateallowedcheatersinterval",
+   "keys": [
+    "UpdateAllowedCheatersInterval"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "管理员名单刷新间隔(秒)",
+   "label_en": "Admin list refresh interval",
+   "desc_zh": "远程管理员名单检查间隔，低于 3 按 3 处理。",
+   "type": "num",
+   "default": 600,
+   "advanced": true,
+   "desc": "Seconds between checks of the remote admin list. Values under 3 are raised to 3.",
+   "orig_type": "float",
+   "min": 3,
+   "max": 86400,
+   "step": 10
+  },
+  {
+   "id": "adminlogging",
+   "keys": [
+    "AdminLogging"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "管理员命令写入聊天",
+   "label_en": "Log admin commands to chat",
+   "desc_zh": "True 时所有管理员命令都在游戏内聊天中公告。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, all admin commands are announced in the in-game chat.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "chatlogmaxageindays",
+   "keys": [
+    "ChatLogMaxAgeInDays"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "聊天日志保留天数",
+   "label_en": "Chat log max age",
+   "desc_zh": "聊天日志保留天数，负值永久保留（需开启聊天日志）。",
+   "type": "num",
+   "default": 5,
+   "advanced": true,
+   "desc": "Days of chat logs to keep. A negative value keeps them forever. Requires LogChatMessages.",
+   "orig_type": "int",
+   "min": -1,
+   "max": 365,
+   "step": 1
+  },
+  {
+   "id": "chatlogflushintervalseconds",
+   "keys": [
+    "ChatLogFlushIntervalSeconds"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "聊天日志写入间隔(秒)",
+   "label_en": "Chat log flush interval",
+   "desc_zh": "聊天日志写盘间隔，最小 15（需开启聊天日志）。",
+   "type": "num",
+   "default": 86400,
+   "advanced": true,
+   "desc": "Seconds between writes of the chat log to disk. Minimum 15. Requires LogChatMessages.",
+   "orig_type": "int",
+   "min": 15,
+   "max": 604800,
+   "step": 15
+  },
+  {
+   "id": "chatlogfilesplitintervalseconds",
+   "keys": [
+    "ChatLogFileSplitIntervalSeconds"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "聊天日志分文件间隔(秒)",
+   "label_en": "Chat log split interval",
+   "desc_zh": "多久开一个新的聊天日志文件，最小 45（需开启聊天日志）。",
+   "type": "num",
+   "default": 86400,
+   "advanced": true,
+   "desc": "Seconds before a new chat log file is started. Minimum 45. Requires LogChatMessages.",
+   "orig_type": "int",
+   "min": 45,
+   "max": 604800,
+   "step": 60
+  },
+  {
+   "id": "logchatmessages",
+   "keys": [
+    "LogChatMessages"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "聊天记录写入文件",
+   "label_en": "Log chat to file",
+   "desc_zh": "True 时聊天以 JSON 保存到 ShooterGame/Saved/Logs/ChatLogs/<会话名>/。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, chat is saved as JSON in ShooterGame/Saved/Logs/ChatLogs/<SessionName>/. Undocumented by Wildcard.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "autosaveperiodminutes",
+   "keys": [
+    "AutoSavePeriodMinutes"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "自动存档间隔(分钟)",
+   "label_en": "Autosave interval",
+   "desc_zh": "自动保存世界的间隔分钟数，0=持续保存。",
+   "type": "num",
+   "default": 15,
+   "advanced": false,
+   "desc": "Minutes between automatic world saves. 0 means constant saving.",
+   "orig_type": "float",
+   "min": 0,
+   "max": 120,
+   "step": 1
+  },
+  {
+   "id": "cosmeticwhitelistoverride",
+   "keys": [
+    "CosmeticWhitelistOverride"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "自定义外观白名单 URL",
+   "label_en": "Custom cosmetics whitelist URL",
+   "desc_zh": "允许的自定义外观 Mod 白名单地址（配合 -DoCustomCosmeticValidation）。",
+   "type": "str",
+   "default": "",
+   "advanced": true,
+   "desc": "URL of a comma-separated list of whitelisted custom cosmetic mods. Used with -DoCustomCosmeticValidation.",
+   "orig_type": "string"
+  },
+  {
+   "id": "usecharactertracker",
+   "keys": [
+    "UseCharacterTracker"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "角色追踪器",
+   "label_en": "Character tracker",
+   "desc_zh": "启用角色追踪（-disableCharacterTracker 启动参数会覆盖）。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "Enables character tracking. The -disableCharacterTracker launch argument overrides it. Undocumented by Wildcard.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bfilterchat",
+   "keys": [
+    "bFilterChat"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "过滤聊天",
+   "label_en": "Filter chat",
+   "desc_zh": "True 时用屏蔽词/白名单过滤聊天。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, chat messages are filtered with the bad words and good words lists.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bfiltercharacternames",
+   "keys": [
+    "bFilterCharacterNames"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "过滤角色名",
+   "label_en": "Filter character names",
+   "desc_zh": "True 时用屏蔽词/白名单过滤角色名。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, character names are filtered with the bad words and good words lists.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "bfiltertribenames",
+   "keys": [
+    "bFilterTribeNames"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "过滤部落名",
+   "label_en": "Filter tribe names",
+   "desc_zh": "True 时过滤部落名。",
+   "type": "bool",
+   "default": false,
+   "advanced": true,
+   "desc": "If true, tribe names are filtered with the bad words and good words lists.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "proximitychat",
+   "keys": [
+    "ProximityChat"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "附近文字聊天",
+   "label_en": "Proximity text chat",
+   "desc_zh": "True 时只有附近玩家能看到聊天消息。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, only players near each other can see their chat messages.",
+   "orig_type": "bool"
+  },
+  {
+   "id": "dontalwaysnotifyplayerjoined",
+   "keys": [
+    "DontAlwaysNotifyPlayerJoined"
+   ],
+   "file": "gus",
+   "section": "ServerSettings",
+   "group": "服务器",
+   "label": "隐藏玩家加入提示",
+   "label_en": "Hide player join notifications",
+   "desc_zh": "True 时关闭玩家加入时的全服提示。",
+   "type": "bool",
+   "default": false,
+   "advanced": false,
+   "desc": "If true, disables the global notification when a player joins.",
+   "orig_type": "bool"
+  }
+ ]
+}

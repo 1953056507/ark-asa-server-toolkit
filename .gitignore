@@ -1,0 +1,20 @@
+# 真实配置（含密码 / secret），不要提交
+/panel/config.json
+/opt/
+*.key
+*.pem
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 运行日志 / 备份
+*.log
+backups/
+/apply.log
+
+# 系统
+.DS_Store
+Thumbs.db

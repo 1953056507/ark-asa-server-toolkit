@@ -1,0 +1,7 @@
+{
+  "username": "admin",
+  "password": "CHANGE_ME_PANEL_PASSWORD",
+  "secret": "CHANGE_ME_64_HEX_RANDOM_SECRET",
+  "host": "0.0.0.0",
+  "port": 8088
+}

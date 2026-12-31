@@ -1,0 +1,52 @@
+name: asa
+
+services:
+  asaserver:
+    image: acekorneya/asa_server:2_1_latest
+    container_name: asa_server
+    restart: unless-stopped
+    stop_grace_period: 300s
+    environment:
+      - INSTANCE_NAME=asa
+      - TZ=Asia/Shanghai
+      - RANDOM_STARTUP_DELAY=FALSE
+      - BATTLEEYE=FALSE
+      - API=FALSE
+      - RCON_ENABLED=TRUE
+      - DISPLAY_POK_MONITOR_MESSAGE=FALSE
+      - CPU_OPTIMIZATION=FALSE
+      - UPDATE_SERVER=TRUE
+      - CHECK_FOR_UPDATE_INTERVAL=24
+      - UPDATE_WINDOW_MINIMUM_TIME=12:00 AM
+      - UPDATE_WINDOW_MAXIMUM_TIME=11:59 PM
+      - RESTART_NOTICE_MINUTES=15
+      - SAVE_WAIT_SECONDS=60
+      - ENABLE_MOTD=FALSE
+      - MOTD=
+      - MOTD_DURATION=30
+      - MAP_NAME=TheIsland
+      - SESSION_NAME=CHANGE_ME_SERVER_NAME
+      - SERVER_ADMIN_PASSWORD=CHANGE_ME_ADMIN_PASSWORD
+      - SERVER_PASSWORD=CHANGE_ME_PLAYER_PASSWORD
+      - ASA_PORT=7777
+      - RCON_PORT=27020
+      - HEALTHCHECK_PORT=8080
+      - MAX_PLAYERS=20
+      - SHOW_ADMIN_COMMANDS_IN_CHAT=FALSE
+      - CLUSTER_ID=asa_cluster
+      - MOD_IDS=
+      - PASSIVE_MODS=
+      - CUSTOM_SERVER_ARGS=
+    ports:
+      - "7777:7777/tcp"
+      - "7777:7777/udp"
+      - "7778:7778/udp"
+      - "27015:27015/udp"
+      - "27020:27020/tcp"
+    volumes:
+      - "/opt/asa_server/ServerFiles/arkserver:/home/pok/arkserver"
+      - "/opt/asa_server/Instance_asa/Saved:/home/pok/arkserver/ShooterGame/Saved"
+      - "/opt/asa_server/Cluster:/home/pok/arkserver/ShooterGame/Saved/clusters"
+    security_opt:
+      - "seccomp=unconfined"
+    mem_limit: 7g
