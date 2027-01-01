@@ -105,12 +105,15 @@
   <div class="banner">
     💡 改完点「保存并应用」会自动执行：<b>停服存档 → 备份配置 → 写入 INI → 启动服务器 → 等待广播就绪</b>（约 5–7 分钟不可用，建议无人在线时操作）。
     只重启同一个容器，<b>不会触发 SteamCMD 自更新</b>。
+    <br>💤「保存存档并关服」= 先 RCON 存档再关服，并暂停每日 05:30 自动重启；▶「加载上次存档启动」= 加载上次存档开机，并恢复每日自动重启。
   </div>
   <div id="applyBox" class="apply-box" hidden></div>
 
   <div class="toolbar">
     <button id="btnSave" class="btn primary">💾 保存并应用（重启服务器）</button>
     <button id="btnReload" class="btn">↻ 重新读取</button>
+    <button id="btnSaveStop" class="btn">💤 保存存档并关服</button>
+    <button id="btnStart" class="btn">▶ 加载上次存档启动</button>
     <span class="spacer"></span>
     <button id="btnSaveWorld" class="btn small">立即存档</button>
     <button id="btnRestart" class="btn small">重启服务器</button>
@@ -193,8 +196,7 @@ async function refresh() {
   S = r.body;
   updateStatus();
   if (prev.apply.running && !S.apply.running) {
-    edits = {};
-    renderList();
+    if (S.apply.kind === 'apply') { edits = {}; renderList(); }
     setMsg(S.apply.message, S.apply.ok ? 'ok' : 'err');
     toast(S.apply.message, S.apply.ok ? 'ok' : 'err');
   }
@@ -228,13 +230,17 @@ function updateStatus() {
   const sv = S.server || {};
   const cStatus = sv.container === 'running' ? (sv.health === 'healthy' ? '运行中·健康' : '运行中·' + (sv.health || '启动中')) : (sv.container || '未知');
   const cls = sv.container === 'running' ? (sv.health === 'healthy' ? 'ok' : 'warn') : 'err';
+  const save = sv.save || {};
+  const cronTxt = save.cron === 'enabled' ? '启用' : (save.cron === 'disabled' ? '暂停' : '未知');
   $('#subName').textContent = sv.name || '-';
   $('#chips').innerHTML =
     '<span class="chip ' + cls + '">容器：<b>' + esc(cStatus) + '</b></span>' +
     '<span class="chip"><b>👥 ' + (sv.players || 0) + '</b> 在线</span>' +
     '<span class="chip">FPS：<b>' + (sv.fps == null ? '-' : Number(sv.fps).toFixed(1)) + '</b></span>' +
     '<span class="chip">名称：<b>' + esc(sv.name || '-') + '</b></span>' +
-    '<span class="chip">地图：<b>' + esc(sv.map || '-') + '</b></span>';
+    '<span class="chip">地图：<b>' + esc(sv.map || '-') + '</b></span>' +
+    '<span class="chip">💾 存档：<b>' + esc(save.mtime ? save.mtime.slice(5, 16) : '-') + '</b></span>' +
+    '<span class="chip ' + (save.cron === 'enabled' ? '' : 'warn') + '">每日重启：<b>' + cronTxt + '</b></span>';
 
   const a = S.apply || {};
   const box = $('#applyBox');
@@ -242,7 +248,7 @@ function updateStatus() {
     box.hidden = false;
     box.className = 'apply-box running';
     const sec = a.started_at ? (Date.now() / 1000 - a.started_at) : 0;
-    box.innerHTML = '<b>⏳ 正在应用配置</b> — ' + esc(a.message || '') + ' <span style="color:var(--muted)">（已用 ' + fmtElapsed(sec) + '）</span><div class="bar"><i></i></div>';
+    box.innerHTML = '<b>⏳ 正在执行</b> — ' + esc(a.message || '') + ' <span style="color:var(--muted)">（已用 ' + fmtElapsed(sec) + '）</span><div class="bar"><i></i></div>';
   } else if (a.finished_at && (Date.now() / 1000 - a.finished_at) < 600) {
     box.hidden = false;
     box.className = 'apply-box ' + (a.ok ? 'ok' : 'err');
@@ -255,6 +261,9 @@ function updateStatus() {
   $('#btnSave').disabled = busy;
   $('#btnRestart').disabled = busy;
   $('#btnReload').disabled = busy;
+  const svRunning = sv.container === 'running';
+  $('#btnSaveStop').disabled = busy || !svRunning;
+  $('#btnStart').disabled = busy || svRunning;
 }
 
 function renderTabs() {
@@ -404,6 +413,23 @@ $('#btnRestart').addEventListener('click', async () => {
   if (!confirm('重启服务器（不改配置）？约 5–7 分钟不可用。')) return;
   const r = await action('restart');
   if (r && r.body.ok) { toast('已提交重启…', 'ok'); refresh(); }
+});
+$('#btnSaveStop').addEventListener('click', async () => {
+  if (!confirm('将先保存世界存档，然后关闭服务器（约 20–60 秒）。\n关服后每日 05:30 自动重启也会暂停（防止服务器被自动拉起）。\n\n确定现在存档并关服吗？')) return;
+  setMsg('正在保存存档并关服…', 'info');
+  const r = await action('save_stop');
+  if (r && r.body.ok) { toast('已开始：保存存档并关服…', 'ok'); refresh(); }
+  else if (r) setMsg('❌ ' + (r.body.error || '操作失败'), 'err');
+});
+$('#btnStart').addEventListener('click', async () => {
+  const sv = (S && S.server) || {};
+  const save = sv.save || {};
+  const when = save.mtime ? ('\n上次存档：' + save.mtime + '（' + (save.file || '') + '）') : '\n（未找到 .ark 存档文件）';
+  if (!confirm('启动服务器并加载上次存档？' + when + '\n\n启动约需 5–8 分钟（有模组时可能更久），期间无法进服。')) return;
+  setMsg('正在启动服务器…', 'info');
+  const r = await action('start');
+  if (r && r.body.ok) { toast('已开始启动服务器…', 'ok'); refresh(); }
+  else if (r) setMsg('❌ ' + (r.body.error || '操作失败'), 'err');
 });
 $('#btnBackup').addEventListener('click', async () => {
   setMsg('正在备份存档与配置…', 'info');

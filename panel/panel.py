@@ -287,7 +287,7 @@ def utc_iso(ts=None):
 # ----------------------------------------------------------------------------
 # 任务状态
 # ----------------------------------------------------------------------------
-JOB = {"running": False, "step": "", "message": "空闲", "started_at": None, "finished_at": None, "ok": None}
+JOB = {"running": False, "step": "", "kind": "", "message": "空闲", "started_at": None, "finished_at": None, "ok": None}
 JOB_STATE_LOCK = threading.Lock()
 
 
@@ -304,7 +304,7 @@ def job_snapshot():
 def apply_job(changes, note=""):
     try:
         started = time.time()
-        set_job(running=True, step="stop", ok=None, finished_at=None, started_at=started,
+        set_job(running=True, step="stop", kind="apply", ok=None, finished_at=None, started_at=started,
                 message="正在停止服务器并保存存档（最长约 5 分钟）…")
         log("apply start %d changes" % len(changes))
         rc, out = compose("stop", timeout=420)
@@ -372,7 +372,8 @@ def read_compose_env(key):
 
 def server_state():
     st = {"container": "unknown", "health": "", "players": 0, "player_list": [],
-          "fps": None, "name": read_compose_env("SESSION_NAME"), "map": read_compose_env("MAP_NAME")}
+          "fps": None, "name": read_compose_env("SESSION_NAME"), "map": read_compose_env("MAP_NAME"),
+          "save": {}}
     rc, out = run_cmd(["docker", "inspect", "-f", "{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{end}}", "asa_server"], timeout=10)
     if rc == 0 and out.strip():
         parts = out.strip().split("|")
@@ -396,7 +397,191 @@ def server_state():
             st["fps"] = float(fps[-1])
     except Exception:
         pass
+    st["save"] = save_info()
     return st
+
+
+# ----------------------------------------------------------------------------
+# 存档并关服 / 加载上次存档启动
+# ----------------------------------------------------------------------------
+DAILY_CRON_CMD = "30 21 * * * /opt/asa_server/asa.sh restart >> /var/log/asa_daily_restart.log 2>&1"
+SAVED_ARKS_DIR = os.path.join(SERVER_DIR, "Instance_asa/Saved/SavedArks")
+
+
+def container_status():
+    rc, out = run_cmd(["docker", "inspect", "-f", "{{.State.Status}}", "asa_server"], timeout=10)
+    return out.strip() if rc == 0 else ""
+
+
+def daily_cron_state():
+    """每日 05:30 自动重启：enabled / disabled / missing"""
+    rc, out = run_cmd(["crontab", "-l"], timeout=15)
+    if rc != 0:
+        return "missing"
+    for line in out.splitlines():
+        if "asa.sh restart" in line:
+            return "disabled" if line.lstrip().startswith("#") else "enabled"
+    return "missing"
+
+
+def set_daily_cron(enabled):
+    """启用/暂停每天 05:30 的自动重启（按 asa.sh restart 那一行识别并写成规范形式）。"""
+    rc, out = run_cmd(["crontab", "-l"], timeout=15)
+    if rc != 0:
+        return False, "crontab -l 失败：%s" % out.strip()[-200:]
+    new, found = [], False
+    for line in out.splitlines():
+        if "asa.sh restart" in line:
+            found = True
+            new.append(DAILY_CRON_CMD if enabled else ("# " + DAILY_CRON_CMD))
+        else:
+            new.append(line)
+    if not found:
+        new.append("# daily ASA restart to refresh EOS listing (05:30 Asia/Shanghai = 21:30 UTC)")
+        new.append(DAILY_CRON_CMD if enabled else ("# " + DAILY_CRON_CMD))
+    tmp = "/tmp/.asa_panel_crontab"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write("\n".join(new) + "\n")
+    except Exception as e:
+        return False, "写临时文件失败：%s" % e
+    rc, out = run_cmd(["crontab", tmp], timeout=15)
+    return rc == 0, (out or "").strip()[-200:]
+
+
+def save_info():
+    """最近一次世界存档（SavedArks 下最新的 *.ark）和每日自动重启状态。"""
+    info = {"file": "", "mtime": "", "ts": 0, "size": 0, "cron": daily_cron_state()}
+    best = None
+    try:
+        for dirpath, _dirs, files in os.walk(SAVED_ARKS_DIR):
+            for fn in files:
+                if not fn.lower().endswith(".ark"):
+                    continue
+                p = os.path.join(dirpath, fn)
+                try:
+                    st = os.stat(p)
+                except OSError:
+                    continue
+                if best is None or st.st_mtime > best[0]:
+                    best = (st.st_mtime, fn, st.st_size)
+    except Exception:
+        pass
+    if best:
+        info["ts"] = int(best[0])
+        info["file"] = best[1]
+        info["size"] = best[2]
+        info["mtime"] = (datetime.datetime.utcfromtimestamp(best[0] + 8 * 3600)).strftime("%Y-%m-%d %H:%M:%S")
+    return info
+
+
+def save_stop_job():
+    """RCON 存档 -> 等 World Save Complete -> docker compose stop -> 暂停每日自动重启"""
+    try:
+        started = time.time()
+        set_job(running=True, step="save", kind="save_stop", ok=None, finished_at=None, started_at=started,
+                message="正在保存存档（RCON SaveWorld）…")
+        log("save_stop begin")
+        if container_status() != "running":
+            set_daily_cron(False)
+            set_job(running=False, step="done", ok=True, finished_at=time.time(),
+                    message="服务器本来就没有在运行（每日自动重启已处于暂停状态）")
+            log("save_stop: server not running, skip")
+            return
+
+        admin_pw = read_compose_env("SERVER_ADMIN_PASSWORD")
+        try:
+            before = read_text(GAME_LOG).count("World Save Complete")
+        except Exception:
+            before = 0
+        rc, out = run_cmd(["docker", "exec", "asa_server", "/usr/local/bin/rcon-cli", "-a", "127.0.0.1:27020",
+                           "-p", admin_pw, "SaveWorld"], timeout=120)
+        log("save_stop saveworld rc=%s %s" % (rc, out.strip()[-150:].replace("\n", " ")))
+        rcon_ok = rc == 0
+        saved = False
+        if rcon_ok:
+            for _ in range(45):
+                time.sleep(2)
+                try:
+                    if read_text(GAME_LOG).count("World Save Complete") > before:
+                        saved = True
+                        break
+                except Exception:
+                    pass
+
+        set_job(step="stop", message="正在关闭服务器…（停服时游戏会再自动保存一次）")
+        rc, out = compose("stop", timeout=420)
+        log("save_stop compose stop rc=%s %s" % (rc, out[-200:].replace("\n", " ")))
+        if rc != 0:
+            raise RuntimeError("停服失败（rc=%s）：%s" % (rc, out[-300:]))
+
+        okc, msgc = set_daily_cron(False)
+        log("save_stop cron disable ok=%s %s" % (okc, msgc))
+        info = save_info()
+        if saved:
+            msg = "✅ 已保存存档并关闭服务器（存档时间 %s）；每日 05:30 自动重启已暂停" % (info.get("mtime") or "")
+        elif rcon_ok:
+            msg = "⚠️ 已关闭服务器，但 90 秒内没等到 World Save Complete 日志（停服时游戏已再自动保存）；每日自动重启已暂停"
+        else:
+            msg = "⚠️ RCON 存档命令没成功，已直接关服（停服时游戏会自动保存）；每日自动重启已暂停"
+        if not okc:
+            msg += "（注意：修改 crontab 失败，请手动确认：%s）" % msgc
+        set_job(running=False, step="done", ok=True, finished_at=time.time(), message=msg)
+        log("save_stop done in %.0fs" % (time.time() - started))
+    except Exception as e:
+        log("save_stop error: %s" % e)
+        set_job(running=False, step="error", ok=False, finished_at=time.time(),
+                message="❌ 保存并关服失败：%s" % e)
+
+
+def start_job():
+    """加载上次存档启动（docker compose start），等服务器开始广播；成功后恢复每日自动重启"""
+    try:
+        started = time.time()
+        if container_status() == "running":
+            set_job(running=False, step="done", kind="start", ok=True, finished_at=time.time(),
+                    message="服务器已经在运行，无需重复启动")
+            return
+        set_job(running=True, step="start", kind="start", ok=None, finished_at=None, started_at=started,
+                message="正在启动服务器并加载上次存档（约 4–8 分钟）…")
+        log("start begin")
+        t0 = time.time()
+        since = utc_iso(t0 - 5)
+        rc, out = compose("start", timeout=180)
+        log("start compose start rc=%s %s" % (rc, out[-200:].replace("\n", " ")))
+        if rc != 0:
+            raise RuntimeError("启动失败（rc=%s）：%s" % (rc, out[-300:]))
+
+        ready = False
+        last_note = 0
+        while time.time() - t0 < 1800:
+            time.sleep(5)
+            rc, out = run_cmd(["docker", "logs", "--since", since, "asa_server"], timeout=60)
+            if "is now advertising for join. (" in out:
+                ready = True
+                break
+            el = int(time.time() - t0)
+            if el - last_note >= 20:
+                last_note = el
+                set_job(message="服务器启动中… 已等待 %d 秒（加载地图；有模组时 CurseForge 校验偶尔会失败重试）" % el)
+
+        if not ready:
+            set_job(running=False, step="timeout", ok=False, finished_at=time.time(),
+                    message="⚠️ 已等待 30 分钟还没开始广播。服务器会自动重试或仍在加载，请稍后刷新状态；每日自动重启保持暂停。")
+            log("start timeout after 30min")
+            return
+
+        okc, msgc = set_daily_cron(True)
+        log("start cron enable ok=%s %s" % (okc, msgc))
+        msg = "✅ 已加载上次存档并启动：服务器开始广播，可以进服了（每日 05:30 自动重启已恢复）"
+        if not okc:
+            msg += "（注意：修改 crontab 失败：%s）" % msgc
+        set_job(running=False, step="done", ok=True, finished_at=time.time(), message=msg)
+        log("start done ok in %.0fs" % (time.time() - started))
+    except Exception as e:
+        log("start error: %s" % e)
+        set_job(running=False, step="error", ok=False, finished_at=time.time(),
+                message="❌ 启动失败：%s" % e)
 
 
 # ----------------------------------------------------------------------------
@@ -544,6 +729,27 @@ class Handler(BaseHTTPRequestHandler):
                 set_job(running=True, step="queued", ok=None, finished_at=None, started_at=time.time(),
                         message="已收到重启请求，准备执行…")
                 threading.Thread(target=apply_job, args=({},), daemon=True).start()
+                self._json({"ok": True})
+                return
+            if act == "save_stop":
+                if job_snapshot().get("running"):
+                    self._json({"ok": False, "error": "正在执行其他操作，请等待完成"}, 409)
+                    return
+                set_job(running=True, step="queued", kind="save_stop", ok=None, finished_at=None,
+                        started_at=time.time(), message="已收到「保存存档并关服」请求，准备执行…")
+                threading.Thread(target=save_stop_job, daemon=True).start()
+                self._json({"ok": True})
+                return
+            if act == "start":
+                if job_snapshot().get("running"):
+                    self._json({"ok": False, "error": "正在执行其他操作，请等待完成"}, 409)
+                    return
+                if container_status() == "running":
+                    self._json({"ok": True, "message": "服务器已经在运行"})
+                    return
+                set_job(running=True, step="queued", kind="start", ok=None, finished_at=None,
+                        started_at=time.time(), message="已收到「启动服务器」请求，准备执行…")
+                threading.Thread(target=start_job, daemon=True).start()
                 self._json({"ok": True})
                 return
             if act == "saveworld":

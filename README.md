@@ -31,7 +31,7 @@
 
 ## 面板功能
 
-- 顶部状态：容器状态/健康、在线人数、fps、服务器名、地图；应用进度条
+- 顶部状态：容器状态/健康、在线人数、fps、服务器名、地图、上次存档时间、每日 05:30 自动重启状态；应用进度条
 - **300 个可改 INI 设置**（`GameUserSettings.ini [ServerSettings]` + `Game.ini [ShooterGameMode]`）
   - 12 个分组：通用 39 / 倍率 16 / 玩家 14 / 生物 50 / 繁殖 16 / 建筑 50 / 物品与掉落 25 / PvP 与 PvE 24 / 部落 11 / 世界 24 / 印痕与点数 3 / 服务器 28
   - 搜索（中文名/英文名/INI 键名/说明）、「显示高级项」（149 项高级）、「只看已改动」、改动高亮
@@ -43,6 +43,8 @@
   4. `docker compose start`（**同一个容器**，不会触发 SteamCMD 自更新）
   5. 轮询日志直到 `Server has completed startup and is now advertising for join` → 页面提示成功
   6. 实时显示进度与已用时间（实测约 5–6 分钟）；失败会自动尝试把服务器拉起来
+- **💤 保存存档并关服**：RCON `SaveWorld` → 等日志出现 `World Save Complete` → `docker compose stop` → 暂停每天 05:30 的自动重启（避免服务器被自动拉起）；RCON 没响应时会直接优雅关服（游戏退出时仍会自动再存一次）
+- **▶ 加载上次存档启动**：`docker compose start` 加载上次存档（`SavedArks` 里最新的 `*.ark`），轮询到 `advertising for join` 才算成功 → 恢复每天 05:30 自动重启；最多等 30 分钟（有模组时 CurseForge 校验可能失败重试）
 - 其他按钮：立即存档、重启服务器（不改配置）、备份存档、重新读取、退出
 - 登录：Cookie 会话（HMAC 签名，7 天）；单账号 `admin`，密码在 `config.json`
 - 不含两类设置：① 49 项**命令行启动参数**（如 `-ServerPlatform`，需要改 docker-compose 的 `CUSTOM_SERVER_ARGS`）；② 被 compose 环境变量/启动脚本接管的项（`SessionName`、`ServerPassword`、`ServerAdminPassword`、`RCONEnabled`、`RCONPort`、`MaxPlayers`、MOTD）
